@@ -6,20 +6,18 @@ import { Link } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle } from "lucide-react";
-
-// Define a type for the profile data for better type safety
-type CompanyProfile = {
-  [key: string]: {
-    key: string;
-    value_en: string;
-    value_id: string;
-  }
-}
+import { CompanyProfile } from "@/types/database";
 
 const fetchCompanyProfile = async (): Promise<CompanyProfile> => {
-  const { data, error } = await supabase.from("company_profile").select("key, value_en, value_id");
+  const { data, error } = await supabase.functions.invoke('get-company-profile');
+  
   if (error) throw new Error(error.message);
-  // Convert array of objects to a single object keyed by 'key'
+
+  if (!Array.isArray(data)) {
+    console.error("Unexpected data format from edge function:", data);
+    return {};
+  }
+
   return data.reduce((acc, item) => {
     acc[item.key] = item;
     return acc;
