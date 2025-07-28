@@ -1,86 +1,56 @@
-import { useI18n } from "@/contexts/i18n";
 import { MadeWithDyad } from "./made-with-dyad";
-import { Leaf, Instagram, Facebook, Youtube } from "lucide-react"; // Youtube sebagai pengganti TikTok
-import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import { CompanyProfile } from "@/types/database";
-import { Skeleton } from "./ui/skeleton";
-
-const fetchCompanyProfile = async (): Promise<CompanyProfile> => {
-  const { data, error } = await supabase.from("company_profile").select("key, value_en, value_id");
-  if (error) throw new Error(error.message);
-  return data.reduce((acc, item) => {
-    acc[item.key] = item;
-    return acc;
-  }, {} as CompanyProfile);
-};
+import { Leaf, Instagram, Facebook, Youtube } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
-  const { t, language } = useI18n();
-  const { data: profile, isLoading } = useQuery({
-    queryKey: ["company_profile_footer"], // Kunci query yang berbeda untuk menghindari konflik
-    queryFn: fetchCompanyProfile,
-  });
-
-  const getProfileValue = (key: string) => {
-    if (!profile || !profile[key]) return '';
-    // Media sosial hanya menggunakan value_en karena URL tidak perlu diterjemahkan
-    return profile[key].value_en;
-  }
-
   const socialLinks = [
-    { key: 'social_instagram', icon: Instagram, label: 'Instagram' },
-    { key: 'social_facebook', icon: Facebook, label: 'Facebook' },
-    { key: 'social_tiktok', icon: Youtube, label: 'TikTok' }, // Menggunakan ikon Youtube karena ikon TikTok tidak tersedia
+    { href: "#", icon: Instagram, label: "Instagram" },
+    { href: "#", icon: Facebook, label: "Facebook" },
+    { href: "#", icon: Youtube, label: "TikTok" },
   ];
 
   return (
-    <footer className="bg-secondary">
-      <div className="container py-8 text-secondary-foreground">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-4 md:mb-0 text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start space-x-2 mb-2">
-              <Leaf className="h-6 w-6 text-primary" />
-              <span className="font-bold text-lg">Yajistha Plant</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} Yajistha Plant. {t({ en: "All rights reserved.", id: "Hak cipta dilindungi." })}
+    <footer className="bg-brand-dark-green text-white">
+      <div className="container py-12">
+        <div className="grid md:grid-cols-3 gap-8">
+          <div>
+            <Link to="/" className="flex items-center space-x-2 mb-4">
+              <Leaf className="h-7 w-7 text-brand-yellow" />
+              <span className="font-bold text-xl">GardenGlow</span>
+            </Link>
+            <p className="text-gray-400">
+              Bringing your green dreams to life.
             </p>
           </div>
-          
-          <div className="flex flex-col items-center md:items-end">
-            <div className="flex items-center space-x-4 mb-4">
-              {isLoading ? (
-                <>
-                  <Skeleton className="h-6 w-6 rounded-full" />
-                  <Skeleton className="h-6 w-6 rounded-full" />
-                  <Skeleton className="h-6 w-6 rounded-full" />
-                </>
-              ) : (
-                socialLinks.map((social) => {
-                  const url = getProfileValue(social.key);
-                  if (url && url !== `https://${social.label.toLowerCase()}.com`) { // Jangan tampilkan jika masih URL default
-                    return (
-                      <a
-                        key={social.key}
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={social.label}
-                        className="text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        <social.icon className="h-5 w-5" />
-                      </a>
-                    );
-                  }
-                  return null;
-                })
-              )}
-            </div>
-            <div className="text-sm">
-              <MadeWithDyad />
+          <div>
+            <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
+            <ul className="space-y-2">
+              <li><Link to="/services" className="text-gray-400 hover:text-white">Services</Link></li>
+              <li><Link to="/projects" className="text-gray-400 hover:text-white">Projects</Link></li>
+              <li><Link to="/contact" className="text-gray-400 hover:text-white">Contact</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-semibold text-lg mb-4">Follow Us</h3>
+            <div className="flex space-x-4">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="text-gray-400 hover:text-white"
+                >
+                  <social.icon className="h-6 w-6" />
+                </a>
+              ))}
             </div>
           </div>
+        </div>
+        <div className="mt-8 border-t border-gray-700 pt-6 text-center text-gray-500">
+          <p>&copy; {new Date().getFullYear()} GardenGlow. All rights reserved.</p>
+          <MadeWithDyad />
         </div>
       </div>
     </footer>
