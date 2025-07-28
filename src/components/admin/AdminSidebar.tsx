@@ -21,39 +21,36 @@ const AdminSidebar = () => {
   };
 
   return (
-    <aside className="w-64 flex-shrink-0 bg-secondary/50 border-r flex flex-col">
-      <div className="h-16 flex items-center justify-center border-b px-4">
-        <Leaf className="h-6 w-6 text-primary mr-2" />
-        <span className="font-bold text-lg">Admin Panel</span>
+    <div className="flex h-full max-h-screen flex-col">
+      <div className="h-14 flex items-center border-b px-4">
+        <NavLink to="/admin/dashboard" className="flex items-center gap-2 font-semibold">
+          <Leaf className="h-6 w-6 text-primary" />
+          <span className="">Admin Panel</span>
+        </NavLink>
       </div>
-      <nav className="flex-grow p-4">
-        <ul className="space-y-2">
-          {adminNavLinks.map((link) => (
-            <li key={link.to}>
-              <NavLink
-                to={link.to}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
-                  }`
-                }
-              >
-                <link.icon className="h-5 w-5" />
-                {t(link.label)}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+      <nav className="flex-grow p-4 space-y-2">
+        {adminNavLinks.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary ${
+                isActive && 'bg-muted text-primary'
+              }`
+            }
+          >
+            <link.icon className="h-4 w-4" />
+            {t(link.label)}
+          </NavLink>
+        ))}
       </nav>
-      <div className="p-4 border-t">
+      <div className="mt-auto p-4 border-t">
         <Button variant="ghost" className="w-full justify-start gap-3" onClick={handleLogout}>
           <LogOut className="h-5 w-5" />
           {t({ en: 'Logout', id: 'Keluar' })}
         </Button>
       </div>
-    </aside>
+    </div>
   );
 };
 
