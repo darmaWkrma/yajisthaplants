@@ -12,6 +12,9 @@ import LoginPage from "./pages/Login";
 import ServicesPage from "./pages/Services";
 import ProjectsPage from "./pages/Projects";
 import ContactPage from "./pages/Contact";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminDashboard from "./pages/admin/Dashboard";
 
 const queryClient = new QueryClient();
 
@@ -31,7 +34,14 @@ const App = () => (
                 <Route path="contact" element={<ContactPage />} />
               </Route>
               <Route path="/login" element={<LoginPage />} />
-              {/* Admin routes will be added here */}
+              
+              <Route path="/admin" element={<ProtectedRoute />}>
+                <Route element={<AdminLayout />}>
+                  <Route index path="dashboard" element={<AdminDashboard />} />
+                  {/* Other admin routes will be added here */}
+                </Route>
+              </Route>
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AuthProvider>
