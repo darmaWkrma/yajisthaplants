@@ -8,8 +8,8 @@ const LoginPage = () => {
   const { session, profile } = useAuth();
 
   if (session) {
-    // Redirect to admin if role is admin, otherwise to home
-    return <Navigate to={profile?.role === 'admin' ? '/admin' : '/'} replace />;
+    // Redirect to admin dashboard if role is admin, otherwise to home
+    return <Navigate to={profile?.role === 'admin' ? '/admin/dashboard' : '/'} replace />;
   }
 
   const customAppearance: Appearance = {
