@@ -17,6 +17,7 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminServicesPage from "./pages/admin/Services";
 import AdminProjectsPage from "./pages/admin/Projects";
+import AdminSettingsPage from "./pages/admin/Settings";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,7 @@ const App = () => (
                   <Route path="dashboard" element={<AdminDashboard />} />
                   <Route path="services" element={<AdminServicesPage />} />
                   <Route path="projects" element={<AdminProjectsPage />} />
+                  <Route path="settings" element={<AdminSettingsPage />} />
                 </Route>
               </Route>
 
