@@ -58,10 +58,10 @@ const Index = () => {
           {heroSlides && heroSlides.length > 0 ? heroSlides.map((slide) => (
             <CarouselItem key={slide.id}>
               <div className="relative text-center py-36 md:py-56 bg-cover bg-center" style={{ backgroundImage: `url(${slide.image_url || 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1973&auto=format&fit=crop'})` }}>
-                <div className="absolute inset-0 bg-black/60"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20"></div>
                 <div className="relative z-10 container">
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">{language === 'id' ? slide.title_id : slide.title_en}</h1>
-                  <p className="mt-4 text-lg md:text-xl text-gray-200 max-w-3xl mx-auto">{language === 'id' ? slide.subtitle_id : slide.subtitle_en}</p>
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white" style={{ textShadow: '2px 2px 6px rgba(0,0,0,0.6)' }}>{language === 'id' ? slide.title_id : slide.title_en}</h1>
+                  <p className="mt-4 text-lg md:text-xl text-gray-200 max-w-3xl mx-auto" style={{ textShadow: '1px 1px 4px rgba(0,0,0,0.6)' }}>{language === 'id' ? slide.subtitle_id : slide.subtitle_en}</p>
                   <div className="mt-8 flex flex-wrap justify-center gap-4">
                     <Button asChild size="lg" className="shadow-lg"><Link to="/services">{t({ en: "Our Services", id: "Layanan Kami" })}</Link></Button>
                     <Button asChild size="lg" variant="secondary"><Link to="/contact">{t({ en: "Contact Us", id: "Hubungi Kami" })}</Link></Button>
@@ -135,10 +135,10 @@ const Index = () => {
 
       {/* CTA Section */}
       <section className="py-24 bg-cover bg-center bg-fixed" style={{backgroundImage: "url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop')"}}>
-        <div className="absolute inset-0 bg-primary/80 mix-blend-multiply"></div>
+        <div className="absolute inset-0 bg-black/70"></div>
         <div className="container text-center relative z-10">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary-foreground">{t({en: "Ready to Green Your Space?", id: "Siap Menghijaukan Ruangan Anda?"})}</h2>
-          <p className="mt-4 text-lg text-primary-foreground/80 max-w-2xl mx-auto">{t({en: "Contact us today for a free consultation and let's bring your green dreams to life.", id: "Hubungi kami hari ini untuk konsultasi gratis dan mari wujudkan impian hijau Anda."})}</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">{t({en: "Ready to Green Your Space?", id: "Siap Menghijaukan Ruangan Anda?"})}</h2>
+          <p className="mt-4 text-lg text-gray-200 max-w-2xl mx-auto">{t({en: "Contact us today for a free consultation and let's bring your green dreams to life.", id: "Hubungi kami hari ini untuk konsultasi gratis dan mari wujudkan impian hijau Anda."})}</p>
           <div className="mt-8">
             <Button asChild size="lg" variant="secondary"><Link to="/contact">{t({en: "Contact Us Now", id: "Hubungi Kami Sekarang"})}</Link></Button>
           </div>
