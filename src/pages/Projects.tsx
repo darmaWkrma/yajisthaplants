@@ -1,0 +1,84 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useI18n } from "@/contexts/i18n";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Project } from "@/types/database";
+import { Badge } from "@/components/ui/badge";
+
+const fetchProjects = async (): Promise<Project[]> => {
+  const { data, error } = await supabase.from("projects").select("*").order('id', { ascending: false });
+  if (error) throw new Error(error.message);
+  return data || [];
+};
+
+const ProjectsPage = () => {
+  const { t, language } = useI18n();
+  const { data: projects, isLoading } = useQuery({
+    queryKey: ["projects"],
+    queryFn: fetchProjects,
+  });
+
+  return (
+    <div className="container mx-auto px-4 py-16">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-bold tracking-tight text-primary">
+          {t({ en: "Our Projects", id: "Proyek Kami" })}
+        </h1>
+        <p className="mt-2 text-lg text-muted-foreground">
+          {t({ en: "A showcase of our passion for greenery.", id: "Sebuah pameran dari semangat kami untuk penghijauan." })}
+        </p>
+      </div>
+
+      {isLoading ? (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Card key={i}>
+              <Skeleton className="h-48 w-full" />
+              <CardHeader>
+                <Skeleton className="h-8 w-3/4" />
+                <Skeleton className="h-6 w-1/2" />
+              </CardHeader>
+              <CardContent>
+                <Skeleton className="h-4 w-full mb-2" />
+                <Skeleton className="h-4 w-5/6" />
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : projects && projects.length > 0 ? (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project) => (
+            <Card key={project.id} className="overflow-hidden">
+              <img
+                src={project.image_url || 'https://images.unsplash.com/photo-1587334274328-64186a80a93d?q=80&w=1974&auto=format&fit=crop'}
+                alt={language === 'id' ? project.title_id : project.title_en}
+                className="w-full h-48 object-cover"
+              />
+              <CardHeader>
+                <CardTitle>{language === 'id' ? project.title_id : project.title_en}</CardTitle>
+                {project.client_name && <CardDescription>{t({en: "Client:", id: "Klien:"})} <span className="font-medium text-foreground">{project.client_name}</span></CardDescription>}
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground text-sm mb-4">
+                  {language === 'id' ? project.description_id : project.description_en}
+                </p>
+                {project.testimonial_en && (
+                  <blockquote className="border-l-2 pl-4 italic text-sm">
+                    "{language === 'id' ? project.testimonial_id : project.testimonial_en}"
+                  </blockquote>
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+            <p className="text-muted-foreground">{t({ en: "No projects available at the moment. Please check back later.", id: "Saat ini belum ada proyek yang tersedia. Silakan periksa kembali nanti." })}</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default ProjectsPage;

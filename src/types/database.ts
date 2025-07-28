@@ -1,0 +1,29 @@
+export type Service = {
+  id: number;
+  title_en: string;
+  title_id: string;
+  description_en: string | null;
+  description_id: string | null;
+  price: number | null;
+  image_url: string | null;
+};
+
+export type Project = {
+  id: number;
+  title_en: string;
+  title_id: string;
+  description_en: string | null;
+  description_id: string | null;
+  client_name: string | null;
+  image_url: string | null;
+  testimonial_en: string | null;
+  testimonial_id: string | null;
+};
+
+export type CompanyProfile = {
+  [key: string]: {
+    key: string;
+    value_en: string;
+    value_id: string;
+  }
+};

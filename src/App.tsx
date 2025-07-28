@@ -9,6 +9,9 @@ import { I18nProvider } from "./contexts/i18n";
 import { AuthProvider } from "./contexts/AuthProvider";
 import SharedLayout from "./components/SharedLayout";
 import LoginPage from "./pages/Login";
+import ServicesPage from "./pages/Services";
+import ProjectsPage from "./pages/Projects";
+import ContactPage from "./pages/Contact";
 
 const queryClient = new QueryClient();
 
@@ -23,7 +26,9 @@ const App = () => (
             <Routes>
               <Route path="/" element={<SharedLayout />}>
                 <Route index element={<Index />} />
-                {/* Public pages will be added here */}
+                <Route path="services" element={<ServicesPage />} />
+                <Route path="projects" element={<ProjectsPage />} />
+                <Route path="contact" element={<ContactPage />} />
               </Route>
               <Route path="/login" element={<LoginPage />} />
               {/* Admin routes will be added here */}
