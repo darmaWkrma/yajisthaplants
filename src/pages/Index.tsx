@@ -126,7 +126,7 @@ const Index = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2"><CheckCircle className="text-primary"/> {t({en: "Customer Satisfaction", id: "Kepuasan Pelanggan"})}</CardTitle>
-              </Header>
+              </CardHeader>
               <CardContent>{t({en: "We prioritize your satisfaction and provide excellent after-sales support.", id: "Kami memprioritaskan kepuasan Anda dan memberikan dukungan purna jual yang sangat baik."})}</CardContent>
             </Card>
           </div>
