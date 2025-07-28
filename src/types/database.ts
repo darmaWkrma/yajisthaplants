@@ -39,3 +39,10 @@ export type HeroSlide = {
   is_active: boolean;
   sort_order: number;
 };
+
+export type TrustedClient = {
+  id: number;
+  created_at: string;
+  name: string;
+  image_url: string | null;
+};
