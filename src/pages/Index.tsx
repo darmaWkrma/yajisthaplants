@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Instagram, Facebook, Youtube } from "lucide-react";
 import { CompanyProfile, HeroSlide } from "@/types/database";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
@@ -42,6 +42,17 @@ const Index = () => {
     if (!profile || !profile[key]) return '';
     return language === 'id' ? profile[key].value_id : profile[key].value_en;
   }
+  
+  const getSocialUrl = (key: string) => {
+    if (!profile || !profile[key]) return '';
+    return profile[key].value_en; // Social URLs are not translated
+  }
+
+  const socialLinks = [
+    { key: 'social_instagram', icon: Instagram, label: 'Instagram' },
+    { key: 'social_facebook', icon: Facebook, label: 'Facebook' },
+    { key: 'social_tiktok', icon: Youtube, label: 'TikTok' },
+  ];
 
   const isLoading = isLoadingProfile || isLoadingSlides;
 
@@ -164,6 +175,34 @@ const Index = () => {
               </CardHeader>
               <CardContent>{t({en: "We prioritize your satisfaction and provide excellent after-sales support.", id: "Kami memprioritaskan kepuasan Anda dan memberikan dukungan purna jual yang sangat baik."})}</CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Follow Us Section */}
+      <section className="py-16 md:py-24">
+        <div className="container text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+            {t({ en: "Follow Our Journey", id: "Ikuti Perjalanan Kami" })}
+          </h2>
+          <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
+            {t({ en: "Connect with us on social media for the latest updates and inspirations.", id: "Terhubung dengan kami di media sosial untuk pembaruan dan inspirasi terbaru." })}
+          </p>
+          <div className="mt-8 flex justify-center items-center flex-wrap gap-4">
+            {socialLinks.map((social) => {
+              const url = getSocialUrl(social.key);
+              if (url && url !== `https://${social.label.toLowerCase()}.com`) {
+                return (
+                  <Button asChild key={social.key} variant="outline" size="lg">
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      <social.icon className="mr-2 h-5 w-5" />
+                      {social.label}
+                    </a>
+                  </Button>
+                );
+              }
+              return null;
+            })}
           </div>
         </div>
       </section>
