@@ -15,6 +15,7 @@ import ContactPage from "./pages/Contact";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/Dashboard";
+import AdminServicesPage from "./pages/admin/Services";
 
 const queryClient = new QueryClient();
 
@@ -37,7 +38,8 @@ const App = () => (
               
               <Route path="/admin" element={<ProtectedRoute />}>
                 <Route element={<AdminLayout />}>
-                  <Route index path="dashboard" element={<AdminDashboard />} />
+                  <Route path="dashboard" element={<AdminDashboard />} />
+                  <Route path="services" element={<AdminServicesPage />} />
                   {/* Other admin routes will be added here */}
                 </Route>
               </Route>
