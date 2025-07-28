@@ -33,7 +33,7 @@ const AdminDashboard = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">
+        <h1 className="text-2xl sm:text-3xl font-bold">
           {t({ en: 'Welcome,', id: 'Selamat Datang,' })} {profile?.full_name || 'Admin'}!
         </h1>
         <p className="text-muted-foreground mt-2">

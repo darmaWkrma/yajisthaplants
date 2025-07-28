@@ -27,7 +27,7 @@ const ServicesPage = () => {
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold tracking-tight text-primary">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
           {t({ en: "Our Services", id: "Layanan Kami" })}
         </h1>
         <p className="mt-2 text-lg text-muted-foreground">

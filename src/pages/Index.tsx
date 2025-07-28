@@ -63,9 +63,9 @@ const Index = () => {
   return (
     <div className="bg-background text-foreground">
       {/* Hero Section */}
-      <section className="text-center py-20 md:py-32 bg-secondary/30">
+      <section className="text-center py-20 md:py-28">
         <div className="container">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-primary">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-primary">
             {getProfileValue('hero_title')}
           </h1>
           <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -86,7 +86,7 @@ const Index = () => {
       <section id="about" className="py-16 md:py-24">
         <div className="container grid md:grid-cols-2 gap-12 items-center">
           <div className="order-2 md:order-1">
-            <h2 className="text-3xl font-bold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
               {getProfileValue('about_us_title')}
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
@@ -107,7 +107,7 @@ const Index = () => {
       <section className="py-16 md:py-24 bg-secondary/30">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tight">{t({en: "Why Choose Us?", id: "Kenapa Memilih Kami?"})}</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{t({en: "Why Choose Us?", id: "Kenapa Memilih Kami?"})}</h2>
             <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">{t({en: "We provide the best quality and service for your green needs.", id: "Kami memberikan kualitas dan layanan terbaik untuk kebutuhan hijau Anda."})}</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
