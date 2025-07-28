@@ -4,9 +4,9 @@ import { useI18n } from "@/contexts/i18n";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Instagram, Facebook, Youtube } from "lucide-react";
-import { CompanyProfile, HeroSlide } from "@/types/database";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { ArrowRight, Leaf, Sprout, Trees } from "lucide-react";
+import { CompanyProfile, HeroSlide, Service, Project } from "@/types/database";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
@@ -25,184 +25,122 @@ const fetchHeroSlides = async (): Promise<HeroSlide[]> => {
   return data || [];
 };
 
+const fetchFeaturedServices = async (): Promise<Service[]> => {
+  const { data, error } = await supabase.from("services").select("*").limit(3);
+  if (error) throw new Error(error.message);
+  return data || [];
+};
+
+const fetchFeaturedProjects = async (): Promise<Project[]> => {
+  const { data, error } = await supabase.from("projects").select("*").order('id', { ascending: false }).limit(3);
+  if (error) throw new Error(error.message);
+  return data || [];
+};
+
 const Index = () => {
   const { t, language } = useI18n();
   
-  const { data: profile, isLoading: isLoadingProfile } = useQuery({
-    queryKey: ["company_profile"],
-    queryFn: fetchCompanyProfile,
-  });
-
-  const { data: heroSlides, isLoading: isLoadingSlides } = useQuery({
-    queryKey: ["hero_slides"],
-    queryFn: fetchHeroSlides,
-  });
+  const { data: profile } = useQuery({ queryKey: ["company_profile"], queryFn: fetchCompanyProfile });
+  const { data: heroSlides } = useQuery({ queryKey: ["hero_slides"], queryFn: fetchHeroSlides });
+  const { data: services, isLoading: isLoadingServices } = useQuery({ queryKey: ["featured_services"], queryFn: fetchFeaturedServices });
+  const { data: projects, isLoading: isLoadingProjects } = useQuery({ queryKey: ["featured_projects"], queryFn: fetchFeaturedProjects });
 
   const getProfileValue = (key: string) => {
     if (!profile || !profile[key]) return '';
     return language === 'id' ? profile[key].value_id : profile[key].value_en;
   }
-  
-  const getSocialUrl = (key: string) => {
-    if (!profile || !profile[key]) return '';
-    return profile[key].value_en; // Social URLs are not translated
-  }
-
-  const socialLinks = [
-    { key: 'social_instagram', icon: Instagram, label: 'Instagram' },
-    { key: 'social_facebook', icon: Facebook, label: 'Facebook' },
-    { key: 'social_tiktok', icon: Youtube, label: 'TikTok' },
-  ];
-
-  const isLoading = isLoadingProfile || isLoadingSlides;
-
-  if (isLoading) {
-    return (
-      <div className="space-y-12">
-        <Skeleton className="h-[50vh] w-full" />
-        <div className="container py-16 space-y-12">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <Skeleton className="h-96 w-full" />
-            <div className="space-y-4">
-              <Skeleton className="h-10 w-1/3" />
-              <Skeleton className="h-6 w-full" />
-              <Skeleton className="h-6 w-full" />
-              <Skeleton className="h-6 w-4/5" />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="bg-background text-foreground">
       {/* Hero Section */}
-      <Carousel
-        plugins={[Autoplay({ delay: 5000, stopOnInteraction: true })]}
-        className="w-full"
-        opts={{ loop: true }}
-      >
+      <Carousel plugins={[Autoplay({ delay: 5000, stopOnInteraction: true })]} className="w-full" opts={{ loop: true }}>
         <CarouselContent>
           {heroSlides && heroSlides.length > 0 ? heroSlides.map((slide) => (
             <CarouselItem key={slide.id}>
-              <div
-                className="relative text-center py-36 md:py-56 bg-cover bg-center"
-                style={{ backgroundImage: `url(${slide.image_url || 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1973&auto=format&fit=crop'})` }}
-              >
+              <div className="relative text-center py-36 md:py-56 bg-cover bg-center" style={{ backgroundImage: `url(${slide.image_url || 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1973&auto=format&fit=crop'})` }}>
                 <div className="absolute inset-0 bg-black/60"></div>
                 <div className="relative z-10 container">
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
-                    {language === 'id' ? slide.title_id : slide.title_en}
-                  </h1>
-                  <p className="mt-4 text-lg md:text-xl text-gray-200 max-w-3xl mx-auto">
-                    {language === 'id' ? slide.subtitle_id : slide.subtitle_en}
-                  </p>
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">{language === 'id' ? slide.title_id : slide.title_en}</h1>
+                  <p className="mt-4 text-lg md:text-xl text-gray-200 max-w-3xl mx-auto">{language === 'id' ? slide.subtitle_id : slide.subtitle_en}</p>
                   <div className="mt-8 flex flex-wrap justify-center gap-4">
-                    <Button asChild size="lg" className="shadow-lg">
-                      <Link to="/services">{t({ en: "Our Services", id: "Layanan Kami" })}</Link>
-                    </Button>
-                    <Button asChild size="lg" variant="secondary">
-                      <Link to="/contact">{t({ en: "Contact Us", id: "Hubungi Kami" })}</Link>
-                    </Button>
+                    <Button asChild size="lg" className="shadow-lg"><Link to="/services">{t({ en: "Our Services", id: "Layanan Kami" })}</Link></Button>
+                    <Button asChild size="lg" variant="secondary"><Link to="/contact">{t({ en: "Contact Us", id: "Hubungi Kami" })}</Link></Button>
                   </div>
                 </div>
               </div>
             </CarouselItem>
           )) : (
-            <CarouselItem>
-              <div className="text-center py-36 md:py-56 bg-secondary/40">
-                <div className="container">
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-primary">
-                    {t({ en: "Welcome", id: "Selamat Datang" })}
-                  </h1>
-                  <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-                    {t({ en: "Please add a slide in the admin settings.", id: "Silakan tambahkan slide di pengaturan admin." })}
-                  </p>
-                </div>
-              </div>
-            </CarouselItem>
+            <CarouselItem><div className="text-center py-36 md:py-56 bg-secondary/40"><div className="container"><h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-primary">{t({ en: "Welcome", id: "Selamat Datang" })}</h1><p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">{t({ en: "Please add a slide in the admin settings.", id: "Silakan tambahkan slide di pengaturan admin." })}</p></div></div></CarouselItem>
           )}
         </CarouselContent>
         <CarouselPrevious className="absolute left-4 z-20 hidden md:inline-flex" />
         <CarouselNext className="absolute right-4 z-20 hidden md:inline-flex" />
       </Carousel>
 
-      {/* About Us Section */}
-      <section id="about" className="py-16 md:py-24">
-        <div className="container grid md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              {getProfileValue('about_us_title')}
-            </h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              {getProfileValue('about_us_content')}
-            </p>
-          </div>
-          <div className="order-1 md:order-2">
-            <img
-              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1973&auto=format&fit=crop"
-              alt="Lush green plants in a garden"
-              className="rounded-lg shadow-xl aspect-square object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us Section */}
-      <section className="py-16 md:py-24 bg-secondary/30">
+      {/* Featured Services Section */}
+      <section id="services" className="py-16 md:py-24 bg-secondary/30">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{t({en: "Why Choose Us?", id: "Kenapa Memilih Kami?"})}</h2>
-            <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">{t({en: "We provide the best quality and service for your green needs.", id: "Kami memberikan kualitas dan layanan terbaik untuk kebutuhan hijau Anda."})}</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">{t({en: "Our Featured Services", id: "Layanan Unggulan Kami"})}</h2>
+            <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">{t({en: "Providing the best solutions for your green space.", id: "Memberikan solusi terbaik untuk ruang hijau Anda."})}</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><CheckCircle className="text-primary"/> {t({en: "Quality Plants", id: "Tanaman Berkualitas"})}</CardTitle>
-              </CardHeader>
-              <CardContent>{t({en: "Handpicked and healthy plants for your home and garden.", id: "Tanaman pilihan dan sehat untuk rumah dan taman Anda."})}</CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><CheckCircle className="text-primary"/> {t({en: "Expert Team", id: "Tim Ahli"})}</CardTitle>
-              </CardHeader>
-              <CardContent>{t({en: "Our team consists of experienced gardening and landscaping professionals.", id: "Tim kami terdiri dari para profesional berpengalaman di bidang pertamanan."})}</CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><CheckCircle className="text-primary"/> {t({en: "Customer Satisfaction", id: "Kepuasan Pelanggan"})}</CardTitle>
-              </CardHeader>
-              <CardContent>{t({en: "We prioritize your satisfaction and provide excellent after-sales support.", id: "Kami memprioritaskan kepuasan Anda dan memberikan dukungan purna jual yang sangat baik."})}</CardContent>
-            </Card>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {isLoadingServices ? Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-64 w-full" />) :
+              services?.map((service, i) => {
+                const icons = [Sprout, Leaf, Trees];
+                const Icon = icons[i % icons.length];
+                return (
+                  <Card key={service.id} className="text-center">
+                    <CardHeader><div className="mx-auto bg-primary/10 p-4 rounded-full w-fit"><Icon className="h-8 w-8 text-primary" /></div></CardHeader>
+                    <CardContent>
+                      <CardTitle className="mb-2">{language === 'id' ? service.title_id : service.title_en}</CardTitle>
+                      <CardDescription>{language === 'id' ? service.description_id?.substring(0, 100) : service.description_en?.substring(0, 100)}...</CardDescription>
+                    </CardContent>
+                  </Card>
+                )
+              })}
+          </div>
+          <div className="text-center mt-12">
+            <Button asChild size="lg" variant="outline"><Link to="/services">{t({en: "View All Services", id: "Lihat Semua Layanan"})} <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
           </div>
         </div>
       </section>
 
-      {/* Follow Us Section */}
-      <section className="py-16 md:py-24">
-        <div className="container text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-            {t({ en: "Follow Our Journey", id: "Ikuti Perjalanan Kami" })}
-          </h2>
-          <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-            {t({ en: "Connect with us on social media for the latest updates and inspirations.", id: "Terhubung dengan kami di media sosial untuk pembaruan dan inspirasi terbaru." })}
-          </p>
-          <div className="mt-8 flex justify-center items-center flex-wrap gap-4">
-            {socialLinks.map((social) => {
-              const url = getSocialUrl(social.key);
-              if (url && url !== `https://${social.label.toLowerCase()}.com`) {
-                return (
-                  <Button asChild key={social.key} variant="outline" size="lg">
-                    <a href={url} target="_blank" rel="noopener noreferrer">
-                      <social.icon className="mr-2 h-5 w-5" />
-                      {social.label}
-                    </a>
-                  </Button>
-                );
-              }
-              return null;
-            })}
+      {/* Featured Projects Section */}
+      <section id="projects" className="py-16 md:py-24">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">{t({en: "Our Latest Projects", id: "Proyek Terbaru Kami"})}</h2>
+            <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">{t({en: "A showcase of our passion and expertise.", id: "Pameran semangat dan keahlian kami."})}</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {isLoadingProjects ? Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-80 w-full" />) :
+              projects?.map((project) => (
+                <Link to="/projects" key={project.id} className="group block">
+                  <Card className="overflow-hidden h-full">
+                    <img src={project.image_url || 'https://images.unsplash.com/photo-1587334274328-64186a80a93d?q=80&w=1974&auto=format&fit=crop'} alt={language === 'id' ? project.title_id : project.title_en} className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <CardHeader>
+                      <CardTitle>{language === 'id' ? project.title_id : project.title_en}</CardTitle>
+                      <CardDescription>{project.client_name}</CardDescription>
+                    </CardHeader>
+                  </Card>
+                </Link>
+              ))}
+          </div>
+           <div className="text-center mt-12">
+            <Button asChild size="lg"><Link to="/projects">{t({en: "View Full Portfolio", id: "Lihat Portofolio Lengkap"})} <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 bg-cover bg-center bg-fixed" style={{backgroundImage: "url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop')"}}>
+        <div className="absolute inset-0 bg-primary/80 mix-blend-multiply"></div>
+        <div className="container text-center relative z-10">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary-foreground">{t({en: "Ready to Green Your Space?", id: "Siap Menghijaukan Ruangan Anda?"})}</h2>
+          <p className="mt-4 text-lg text-primary-foreground/80 max-w-2xl mx-auto">{t({en: "Contact us today for a free consultation and let's bring your green dreams to life.", id: "Hubungi kami hari ini untuk konsultasi gratis dan mari wujudkan impian hijau Anda."})}</p>
+          <div className="mt-8">
+            <Button asChild size="lg" variant="secondary"><Link to="/contact">{t({en: "Contact Us Now", id: "Hubungi Kami Sekarang"})}</Link></Button>
           </div>
         </div>
       </section>
