@@ -30,6 +30,9 @@ const formSchema = z.object({
   contact_email: z.string().email("Email tidak valid"),
   contact_phone: z.string().min(1, "Wajib diisi"),
   address: z.string().min(1, "Wajib diisi"),
+  social_instagram: z.string().url().optional().or(z.literal('')),
+  social_facebook: z.string().url().optional().or(z.literal('')),
+  social_tiktok: z.string().url().optional().or(z.literal('')),
 });
 
 type SettingsFormValues = z.infer<typeof formSchema>;
@@ -62,6 +65,9 @@ const AdminSettingsPage = () => {
       contact_email: '',
       contact_phone: '',
       address: '',
+      social_instagram: '',
+      social_facebook: '',
+      social_tiktok: '',
     },
   });
 
@@ -75,6 +81,9 @@ const AdminSettingsPage = () => {
         contact_email: profile['contact_email']?.value_en || '',
         contact_phone: profile['contact_phone']?.value_en || '',
         address: profile['address']?.value_en || '',
+        social_instagram: profile['social_instagram']?.value_en || '',
+        social_facebook: profile['social_facebook']?.value_en || '',
+        social_tiktok: profile['social_tiktok']?.value_en || '',
       });
     }
   }, [profile, form.reset]);
@@ -87,6 +96,9 @@ const AdminSettingsPage = () => {
         supabase.from('company_profile').update({ value_id: values.contact_email, value_en: values.contact_email }).eq('key', 'contact_email'),
         supabase.from('company_profile').update({ value_id: values.contact_phone, value_en: values.contact_phone }).eq('key', 'contact_phone'),
         supabase.from('company_profile').update({ value_id: values.address, value_en: values.address }).eq('key', 'address'),
+        supabase.from('company_profile').update({ value_id: values.social_instagram, value_en: values.social_instagram }).eq('key', 'social_instagram'),
+        supabase.from('company_profile').update({ value_id: values.social_facebook, value_en: values.social_facebook }).eq('key', 'social_facebook'),
+        supabase.from('company_profile').update({ value_id: values.social_tiktok, value_en: values.social_tiktok }).eq('key', 'social_tiktok'),
       ];
       
       const results = await Promise.all(updates);
@@ -142,12 +154,15 @@ const AdminSettingsPage = () => {
           <Card>
             <CardHeader>
               <CardTitle>{t({ en: "Contact Information", id: "Informasi Kontak" })}</CardTitle>
-              <CardDescription>{t({ en: "Contact details displayed on the contact page.", id: "Detail kontak yang ditampilkan di halaman kontak." })}</CardDescription>
+              <CardDescription>{t({ en: "Contact details and social media links.", id: "Detail kontak dan tautan media sosial." })}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <FormField control={form.control} name="contact_email" render={({ field }) => (<FormItem><FormLabel>Email</FormLabel><FormControl><Input type="email" {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="contact_phone" render={({ field }) => (<FormItem><FormLabel>Telepon</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="address" render={({ field }) => (<FormItem><FormLabel>Alamat</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="social_instagram" render={({ field }) => (<FormItem><FormLabel>Instagram URL</FormLabel><FormControl><Input placeholder="https://instagram.com/username" {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="social_facebook" render={({ field }) => (<FormItem><FormLabel>Facebook URL</FormLabel><FormControl><Input placeholder="https://facebook.com/username" {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="social_tiktok" render={({ field }) => (<FormItem><FormLabel>TikTok URL</FormLabel><FormControl><Input placeholder="https://tiktok.com/@username" {...field} /></FormControl><FormMessage /></FormItem>)} />
             </CardContent>
           </Card>
 
