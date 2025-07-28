@@ -120,6 +120,14 @@ const ActionsCell = ({ service }: { service: Service }) => {
 
 export const columns: ColumnDef<Service>[] = [
   {
+    accessorKey: "image_url",
+    header: "Gambar",
+    cell: ({ row }) => {
+      const imageUrl = row.getValue("image_url") as string;
+      return imageUrl ? <img src={imageUrl} alt={row.original.title_en} className="h-16 w-16 object-cover rounded-md" /> : <div className="h-16 w-16 bg-secondary rounded-md" />;
+    },
+  },
+  {
     accessorKey: "title_id",
     header: "Judul (ID)",
   },
@@ -132,6 +140,7 @@ export const columns: ColumnDef<Service>[] = [
     header: "Harga",
     cell: ({ row }) => {
       const price = parseFloat(row.getValue("price"));
+      if (isNaN(price)) return "-";
       const formatted = new Intl.NumberFormat("id-ID", {
         style: "currency",
         currency: "IDR",

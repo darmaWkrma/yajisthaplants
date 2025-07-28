@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -17,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Project } from "@/types/database";
 import { showSuccess, showError } from "@/utils/toast";
 import { useI18n } from "@/contexts/i18n";
+import { useState } from "react";
 
 const formSchema = z.object({
   title_en: z.string().min(1, "English title is required"),
@@ -37,6 +39,8 @@ interface ProjectFormProps {
 const ProjectForm = ({ project, onSuccess }: ProjectFormProps) => {
   const { t } = useI18n();
   const queryClient = useQueryClient();
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(project?.image_url || null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -52,11 +56,33 @@ const ProjectForm = ({ project, onSuccess }: ProjectFormProps) => {
     },
   });
 
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setImageFile(file);
+      setImagePreview(URL.createObjectURL(file));
+    }
+  };
+
   const mutation = useMutation({
     mutationFn: async (values: z.infer<typeof formSchema>) => {
+      let finalValues = { ...values };
+
+      if (imageFile) {
+        const filePath = `public/${Date.now()}-${imageFile.name}`;
+        const { error: uploadError } = await supabase.storage
+          .from('projects')
+          .upload(filePath, imageFile, { upsert: false });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = supabase.storage.from('projects').getPublicUrl(filePath);
+        finalValues.image_url = urlData.publicUrl;
+      }
+
       const { data, error } = project
-        ? await supabase.from("projects").update(values).eq("id", project.id).select().single()
-        : await supabase.from("projects").insert(values).select().single();
+        ? await supabase.from("projects").update(finalValues).eq("id", project.id).select().single()
+        : await supabase.from("projects").insert(finalValues).select().single();
 
       if (error) throw error;
       return data;
@@ -120,12 +146,24 @@ const ProjectForm = ({ project, onSuccess }: ProjectFormProps) => {
         <FormField
           control={form.control}
           name="image_url"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
-              <FormLabel>{t({ en: "Image URL", id: "URL Gambar" })}</FormLabel>
+              <FormLabel>{t({ en: "Image", id: "Gambar" })}</FormLabel>
               <FormControl>
-                <Input type="url" placeholder="https://example.com/image.jpg" {...field} />
+                <Input 
+                  type="file" 
+                  accept="image/*"
+                  onChange={handleFileChange}
+                />
               </FormControl>
+              <FormDescription>
+                {t({ en: "Choose a file to upload.", id: "Pilih file untuk diunggah." })}
+              </FormDescription>
+              {imagePreview && (
+                <div className="mt-2">
+                  <img src={imagePreview} alt="Preview" className="w-full h-auto rounded-md max-h-48 object-contain border p-2" />
+                </div>
+              )}
               <FormMessage />
             </FormItem>
           )}

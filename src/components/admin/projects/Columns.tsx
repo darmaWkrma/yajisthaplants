@@ -118,6 +118,14 @@ const ActionsCell = ({ project }: { project: Project }) => {
 
 export const columns: ColumnDef<Project>[] = [
   {
+    accessorKey: "image_url",
+    header: "Gambar",
+    cell: ({ row }) => {
+      const imageUrl = row.getValue("image_url") as string;
+      return imageUrl ? <img src={imageUrl} alt={row.original.title_en} className="h-16 w-16 object-cover rounded-md" /> : <div className="h-16 w-16 bg-secondary rounded-md" />;
+    },
+  },
+  {
     accessorKey: "title_id",
     header: "Judul (ID)",
   },
