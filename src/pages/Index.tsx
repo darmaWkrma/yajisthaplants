@@ -63,23 +63,19 @@ const Index = () => {
   return (
     <div className="bg-background text-foreground">
       {/* Hero Section */}
-      <section 
-        className="relative text-center py-20 md:py-36 bg-cover bg-center" 
-        style={{ backgroundImage: "url('$$URL_for_IMG_20250103_130704_248.jpg$$')" }}
-      >
-        <div className="absolute inset-0 bg-black/60"></div> {/* Overlay */}
-        <div className="relative z-10 container">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+      <section className="text-center py-20 md:py-36 bg-secondary/40">
+        <div className="container">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-primary">
             {getProfileValue('hero_title')}
           </h1>
-          <p className="mt-4 text-lg md:text-xl text-gray-200 max-w-3xl mx-auto">
+          <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             {getProfileValue('hero_subtitle')}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button asChild size="lg" className="shadow-lg">
               <Link to="/services">{t({ en: "Our Services", id: "Layanan Kami" })}</Link>
             </Button>
-            <Button asChild size="lg" variant="secondary">
+            <Button asChild size="lg" variant="outline">
               <Link to="/contact">{t({ en: "Contact Us", id: "Hubungi Kami" })}</Link>
             </Button>
           </div>
@@ -130,7 +126,7 @@ const Index = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2"><CheckCircle className="text-primary"/> {t({en: "Customer Satisfaction", id: "Kepuasan Pelanggan"})}</CardTitle>
-              </CardHeader>
+              </Header>
               <CardContent>{t({en: "We prioritize your satisfaction and provide excellent after-sales support.", id: "Kami memprioritaskan kepuasan Anda dan memberikan dukungan purna jual yang sangat baik."})}</CardContent>
             </Card>
           </div>
