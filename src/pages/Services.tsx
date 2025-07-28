@@ -4,7 +4,6 @@ import { useI18n } from "@/contexts/i18n";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Service } from "@/types/database";
-import { Paintbrush } from "lucide-react";
 
 const fetchServices = async (): Promise<Service[]> => {
   const { data, error } = await supabase.from("services").select("*").order('id');
@@ -21,7 +20,7 @@ const ServicesPage = () => {
 
   const formatPrice = (price: number | null) => {
     if (price === null) return t({ en: "Price on request", id: "Harga berdasarkan permintaan" });
-    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(price);
+    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(price);
   }
 
   return (
@@ -39,6 +38,7 @@ const ServicesPage = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {Array.from({ length: 3 }).map((_, i) => (
             <Card key={i}>
+              <Skeleton className="h-48 w-full" />
               <CardHeader>
                 <Skeleton className="h-8 w-3/4" />
               </CardHeader>
@@ -55,17 +55,22 @@ const ServicesPage = () => {
       ) : services && services.length > 0 ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service) => (
-            <Card key={service.id} className="flex flex-col">
+            <Card key={service.id} className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl">
+               <img
+                src={service.image_url || 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2070&auto=format&fit=crop'}
+                alt={language === 'id' ? service.title_id : service.title_en}
+                className="w-full h-48 object-cover"
+              />
               <CardHeader>
-                <CardTitle className="flex items-center gap-3"><Paintbrush className="text-primary h-6 w-6" /> {language === 'id' ? service.title_id : service.title_en}</CardTitle>
+                <CardTitle>{language === 'id' ? service.title_id : service.title_en}</CardTitle>
               </CardHeader>
               <CardContent className="flex-grow">
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   {language === 'id' ? service.description_id : service.description_en}
                 </p>
               </CardContent>
               <CardFooter>
-                <p className="font-semibold text-primary">{formatPrice(service.price)}</p>
+                <p className="font-semibold text-lg text-primary">{formatPrice(service.price)}</p>
               </CardFooter>
             </Card>
           ))}

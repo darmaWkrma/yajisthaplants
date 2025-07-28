@@ -4,7 +4,6 @@ import { useI18n } from "@/contexts/i18n";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Project } from "@/types/database";
-import { Badge } from "@/components/ui/badge";
 
 const fetchProjects = async (): Promise<Project[]> => {
   const { data, error } = await supabase.from("projects").select("*").order('id', { ascending: false });
@@ -49,12 +48,17 @@ const ProjectsPage = () => {
       ) : projects && projects.length > 0 ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project) => (
-            <Card key={project.id} className="overflow-hidden">
-              <img
-                src={project.image_url || 'https://images.unsplash.com/photo-1587334274328-64186a80a93d?q=80&w=1974&auto=format&fit=crop'}
-                alt={language === 'id' ? project.title_id : project.title_en}
-                className="w-full h-48 object-cover"
-              />
+            <Card key={project.id} className="overflow-hidden group transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <div className="relative">
+                <img
+                  src={project.image_url || 'https://images.unsplash.com/photo-1587334274328-64186a80a93d?q=80&w=1974&auto=format&fit=crop'}
+                  alt={language === 'id' ? project.title_id : project.title_en}
+                  className="w-full h-48 object-cover"
+                />
+                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <p className="text-white font-semibold tracking-wider">{t({en: "Our Work", id: "Karya Kami"})}</p>
+                </div>
+              </div>
               <CardHeader>
                 <CardTitle>{language === 'id' ? project.title_id : project.title_en}</CardTitle>
                 {project.client_name && <CardDescription>{t({en: "Client:", id: "Klien:"})} <span className="font-medium text-foreground">{project.client_name}</span></CardDescription>}
@@ -63,8 +67,8 @@ const ProjectsPage = () => {
                 <p className="text-muted-foreground text-sm mb-4">
                   {language === 'id' ? project.description_id : project.description_en}
                 </p>
-                {project.testimonial_en && (
-                  <blockquote className="border-l-2 pl-4 italic text-sm">
+                {(project.testimonial_id || project.testimonial_en) && (
+                  <blockquote className="border-l-4 border-primary bg-primary/10 p-4 italic text-sm text-foreground/90 rounded-r-md">
                     "{language === 'id' ? project.testimonial_id : project.testimonial_en}"
                   </blockquote>
                 )}
