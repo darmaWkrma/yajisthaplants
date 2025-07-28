@@ -5,6 +5,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import { I18nProvider } from "./contexts/i18n";
+import { AuthProvider } from "./contexts/AuthProvider";
+import SharedLayout from "./components/SharedLayout";
+import LoginPage from "./pages/Login";
 
 const queryClient = new QueryClient();
 
@@ -14,11 +18,19 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <I18nProvider>
+          <AuthProvider>
+            <Routes>
+              <Route path="/" element={<SharedLayout />}>
+                <Route index element={<Index />} />
+                {/* Public pages will be added here */}
+              </Route>
+              <Route path="/login" element={<LoginPage />} />
+              {/* Admin routes will be added here */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </AuthProvider>
+        </I18nProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

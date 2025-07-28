@@ -26,7 +26,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const getSessionAndProfile = async () => {
-      setLoading(true);
       const { data: { session } } = await supabase.auth.getSession();
       setSession(session);
       setUser(session?.user ?? null);
@@ -44,19 +43,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     getSessionAndProfile();
 
     const { data: authListener } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      setLoading(true);
       setSession(session);
       setUser(session?.user ?? null);
-      setProfile(null);
+      setProfile(null); // Reset profile on auth change
       if (session?.user) {
+        setLoading(true);
         const { data: profileData } = await supabase
           .from('profiles')
           .select('*')
           .eq('id', session.user.id)
           .single();
         setProfile(profileData);
+        setLoading(false);
       }
-      setLoading(false);
     });
 
     return () => {
@@ -71,7 +70,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     loading,
   };
 
-  // Render children only when not loading.
   return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
 };
 
