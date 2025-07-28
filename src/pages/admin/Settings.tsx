@@ -27,6 +27,14 @@ const formSchema = z.object({
   about_us_title_en: z.string().min(1, "Wajib diisi"),
   about_us_content_id: z.string().min(1, "Wajib diisi"),
   about_us_content_en: z.string().min(1, "Wajib diisi"),
+  mission_title_id: z.string().min(1, "Wajib diisi"),
+  mission_title_en: z.string().min(1, "Wajib diisi"),
+  mission_content_id: z.string().min(1, "Wajib diisi"),
+  mission_content_en: z.string().min(1, "Wajib diisi"),
+  vision_title_id: z.string().min(1, "Wajib diisi"),
+  vision_title_en: z.string().min(1, "Wajib diisi"),
+  vision_content_id: z.string().min(1, "Wajib diisi"),
+  vision_content_en: z.string().min(1, "Wajib diisi"),
   contact_email: z.string().email("Email tidak valid"),
   contact_phone: z.string().min(1, "Wajib diisi"),
   address: z.string().min(1, "Wajib diisi"),
@@ -58,16 +66,15 @@ const AdminSettingsPage = () => {
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      about_us_title_id: '',
-      about_us_title_en: '',
-      about_us_content_id: '',
-      about_us_content_en: '',
-      contact_email: '',
-      contact_phone: '',
-      address: '',
-      social_instagram: '',
-      social_facebook: '',
-      social_tiktok: '',
+      about_us_title_id: '', about_us_title_en: '',
+      about_us_content_id: '', about_us_content_en: '',
+      mission_title_id: '', mission_title_en: '',
+      mission_content_id: '', mission_content_en: '',
+      vision_title_id: '', vision_title_en: '',
+      vision_content_id: '', vision_content_en: '',
+      contact_email: '', contact_phone: '',
+      address: '', social_instagram: '',
+      social_facebook: '', social_tiktok: '',
     },
   });
 
@@ -78,6 +85,14 @@ const AdminSettingsPage = () => {
         about_us_title_en: profile['about_us_title']?.value_en || '',
         about_us_content_id: profile['about_us_content']?.value_id || '',
         about_us_content_en: profile['about_us_content']?.value_en || '',
+        mission_title_id: profile['mission_title']?.value_id || '',
+        mission_title_en: profile['mission_title']?.value_en || '',
+        mission_content_id: profile['mission_content']?.value_id || '',
+        mission_content_en: profile['mission_content']?.value_en || '',
+        vision_title_id: profile['vision_title']?.value_id || '',
+        vision_title_en: profile['vision_title']?.value_en || '',
+        vision_content_id: profile['vision_content']?.value_id || '',
+        vision_content_en: profile['vision_content']?.value_en || '',
         contact_email: profile['contact_email']?.value_en || '',
         contact_phone: profile['contact_phone']?.value_en || '',
         address: profile['address']?.value_en || '',
@@ -91,14 +106,18 @@ const AdminSettingsPage = () => {
   const mutation = useMutation({
     mutationFn: async (values: SettingsFormValues) => {
       const updates = [
-        supabase.from('company_profile').update({ value_id: values.about_us_title_id, value_en: values.about_us_title_en }).eq('key', 'about_us_title'),
-        supabase.from('company_profile').update({ value_id: values.about_us_content_id, value_en: values.about_us_content_en }).eq('key', 'about_us_content'),
-        supabase.from('company_profile').update({ value_id: values.contact_email, value_en: values.contact_email }).eq('key', 'contact_email'),
-        supabase.from('company_profile').update({ value_id: values.contact_phone, value_en: values.contact_phone }).eq('key', 'contact_phone'),
-        supabase.from('company_profile').update({ value_id: values.address, value_en: values.address }).eq('key', 'address'),
-        supabase.from('company_profile').update({ value_id: values.social_instagram, value_en: values.social_instagram }).eq('key', 'social_instagram'),
-        supabase.from('company_profile').update({ value_id: values.social_facebook, value_en: values.social_facebook }).eq('key', 'social_facebook'),
-        supabase.from('company_profile').update({ value_id: values.social_tiktok, value_en: values.social_tiktok }).eq('key', 'social_tiktok'),
+        supabase.from('company_profile').upsert({ key: 'about_us_title', value_id: values.about_us_title_id, value_en: values.about_us_title_en }),
+        supabase.from('company_profile').upsert({ key: 'about_us_content', value_id: values.about_us_content_id, value_en: values.about_us_content_en }),
+        supabase.from('company_profile').upsert({ key: 'mission_title', value_id: values.mission_title_id, value_en: values.mission_title_en }),
+        supabase.from('company_profile').upsert({ key: 'mission_content', value_id: values.mission_content_id, value_en: values.mission_content_en }),
+        supabase.from('company_profile').upsert({ key: 'vision_title', value_id: values.vision_title_id, value_en: values.vision_title_en }),
+        supabase.from('company_profile').upsert({ key: 'vision_content', value_id: values.vision_content_id, value_en: values.vision_content_en }),
+        supabase.from('company_profile').upsert({ key: 'contact_email', value_id: values.contact_email, value_en: values.contact_email }),
+        supabase.from('company_profile').upsert({ key: 'contact_phone', value_id: values.contact_phone, value_en: values.contact_phone }),
+        supabase.from('company_profile').upsert({ key: 'address', value_id: values.address, value_en: values.address }),
+        supabase.from('company_profile').upsert({ key: 'social_instagram', value_id: values.social_instagram, value_en: values.social_instagram }),
+        supabase.from('company_profile').upsert({ key: 'social_facebook', value_id: values.social_facebook, value_en: values.social_facebook }),
+        supabase.from('company_profile').upsert({ key: 'social_tiktok', value_id: values.social_tiktok, value_en: values.social_tiktok }),
       ];
       
       const results = await Promise.all(updates);
@@ -148,6 +167,24 @@ const AdminSettingsPage = () => {
               <FormField control={form.control} name="about_us_title_en" render={({ field }) => (<FormItem><FormLabel>Title (EN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="about_us_content_id" render={({ field }) => (<FormItem><FormLabel>Konten (ID)</FormLabel><FormControl><Textarea rows={5} {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="about_us_content_en" render={({ field }) => (<FormItem><FormLabel>Content (EN)</FormLabel><FormControl><Textarea rows={5} {...field} /></FormControl><FormMessage /></FormItem>)} />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>{t({ en: "Mission & Vision", id: "Misi & Visi" })}</CardTitle>
+              <CardDescription>{t({ en: "Content for the mission and vision cards.", id: "Konten untuk kartu misi dan visi." })}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField control={form.control} name="mission_title_id" render={({ field }) => (<FormItem><FormLabel>Judul Misi (ID)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="mission_title_en" render={({ field }) => (<FormItem><FormLabel>Mission Title (EN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="mission_content_id" render={({ field }) => (<FormItem><FormLabel>Konten Misi (ID)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="mission_content_en" render={({ field }) => (<FormItem><FormLabel>Mission Content (EN)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <hr className="my-4"/>
+              <FormField control={form.control} name="vision_title_id" render={({ field }) => (<FormItem><FormLabel>Judul Visi (ID)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="vision_title_en" render={({ field }) => (<FormItem><FormLabel>Vision Title (EN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="vision_content_id" render={({ field }) => (<FormItem><FormLabel>Konten Visi (ID)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="vision_content_en" render={({ field }) => (<FormItem><FormLabel>Vision Content (EN)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
             </CardContent>
           </Card>
 

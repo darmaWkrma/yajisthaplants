@@ -22,8 +22,14 @@ const AboutSection = () => {
     queryFn: fetchCompanyProfile,
   });
 
-  const title = language === 'id' ? profile?.['about_us_title']?.value_id : profile?.['about_us_title']?.value_en;
-  const content = language === 'id' ? profile?.['about_us_content']?.value_id : profile?.['about_us_content']?.value_en;
+  const getProfileValue = (key: string, lang: 'id' | 'en') => profile?.[key]?.[lang === 'id' ? 'value_id' : 'value_en'];
+
+  const title = getProfileValue('about_us_title', language);
+  const content = getProfileValue('about_us_content', language);
+  const missionTitle = getProfileValue('mission_title', language);
+  const missionContent = getProfileValue('mission_content', language);
+  const visionTitle = getProfileValue('vision_title', language);
+  const visionContent = getProfileValue('vision_content', language);
 
   return (
     <section className="py-24 bg-white">
@@ -54,24 +60,33 @@ const AboutSection = () => {
             </>
           )}
           <div className="mt-8 grid sm:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader className="flex-row items-center gap-4">
-                <Target className="w-8 h-8 text-primary" />
-                <CardTitle>Our Mission</CardTitle>
-              </CardHeader>
-              <CardContent>
-                To create beautiful and sustainable landscapes that enrich lives and connect people with nature.
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="flex-row items-center gap-4">
-                <Eye className="w-8 h-8 text-primary" />
-                <CardTitle>Our Vision</CardTitle>
-              </CardHeader>
-              <CardContent>
-                To be the most trusted and innovative landscaping partner, renowned for our design and quality.
-              </CardContent>
-            </Card>
+            {isLoading ? (
+              <>
+                <Skeleton className="h-48 w-full" />
+                <Skeleton className="h-48 w-full" />
+              </>
+            ) : (
+              <>
+                <Card>
+                  <CardHeader className="flex-row items-center gap-4">
+                    <Target className="w-8 h-8 text-primary" />
+                    <CardTitle>{missionTitle || "Our Mission"}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {missionContent || "To create beautiful and sustainable landscapes that enrich lives and connect people with nature."}
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="flex-row items-center gap-4">
+                    <Eye className="w-8 h-8 text-primary" />
+                    <CardTitle>{visionTitle || "Our Vision"}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {visionContent || "To be the most trusted and innovative landscaping partner, renowned for our design and quality."}
+                  </CardContent>
+                </Card>
+              </>
+            )}
           </div>
         </div>
       </div>
