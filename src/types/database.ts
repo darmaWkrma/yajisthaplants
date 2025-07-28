@@ -27,3 +27,15 @@ export type CompanyProfile = {
     value_id: string;
   }
 };
+
+export type HeroSlide = {
+  id: number;
+  created_at: string;
+  title_id: string;
+  title_en: string;
+  subtitle_id: string | null;
+  subtitle_en: string | null;
+  image_url: string | null;
+  is_active: boolean;
+  sort_order: number;
+};

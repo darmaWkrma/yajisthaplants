@@ -6,29 +6,36 @@ import { Link } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle } from "lucide-react";
-import { CompanyProfile } from "@/types/database";
+import { CompanyProfile, HeroSlide } from "@/types/database";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 const fetchCompanyProfile = async (): Promise<CompanyProfile> => {
-  const { data, error } = await supabase.functions.invoke('get-company-profile');
-  
+  const { data, error } = await supabase.from("company_profile").select("key, value_en, value_id");
   if (error) throw new Error(error.message);
-
-  if (!Array.isArray(data)) {
-    console.error("Unexpected data format from edge function:", data);
-    return {};
-  }
-
   return data.reduce((acc, item) => {
     acc[item.key] = item;
     return acc;
   }, {} as CompanyProfile);
 };
 
+const fetchHeroSlides = async (): Promise<HeroSlide[]> => {
+  const { data, error } = await supabase.from("hero_slides").select("*").eq('is_active', true).order("sort_order");
+  if (error) throw new Error(error.message);
+  return data || [];
+};
+
 const Index = () => {
   const { t, language } = useI18n();
-  const { data: profile, isLoading } = useQuery({
+  
+  const { data: profile, isLoading: isLoadingProfile } = useQuery({
     queryKey: ["company_profile"],
     queryFn: fetchCompanyProfile,
+  });
+
+  const { data: heroSlides, isLoading: isLoadingSlides } = useQuery({
+    queryKey: ["hero_slides"],
+    queryFn: fetchHeroSlides,
   });
 
   const getProfileValue = (key: string) => {
@@ -36,24 +43,21 @@ const Index = () => {
     return language === 'id' ? profile[key].value_id : profile[key].value_en;
   }
 
+  const isLoading = isLoadingProfile || isLoadingSlides;
+
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-16 space-y-12">
-        <div className="text-center space-y-4">
-          <Skeleton className="h-16 w-3/4 mx-auto" />
-          <Skeleton className="h-8 w-1/2 mx-auto" />
-          <div className="flex justify-center gap-4">
-            <Skeleton className="h-12 w-32" />
-            <Skeleton className="h-12 w-32" />
-          </div>
-        </div>
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <Skeleton className="h-96 w-full" />
-          <div className="space-y-4">
-            <Skeleton className="h-10 w-1/3" />
-            <Skeleton className="h-6 w-full" />
-            <Skeleton className="h-6 w-full" />
-            <Skeleton className="h-6 w-4/5" />
+      <div className="space-y-12">
+        <Skeleton className="h-[50vh] w-full" />
+        <div className="container py-16 space-y-12">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <Skeleton className="h-96 w-full" />
+            <div className="space-y-4">
+              <Skeleton className="h-10 w-1/3" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-4/5" />
+            </div>
           </div>
         </div>
       </div>
@@ -63,24 +67,55 @@ const Index = () => {
   return (
     <div className="bg-background text-foreground">
       {/* Hero Section */}
-      <section className="text-center py-20 md:py-36 bg-secondary/40">
-        <div className="container">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-primary">
-            {getProfileValue('hero_title')}
-          </h1>
-          <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            {getProfileValue('hero_subtitle')}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="shadow-lg">
-              <Link to="/services">{t({ en: "Our Services", id: "Layanan Kami" })}</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/contact">{t({ en: "Contact Us", id: "Hubungi Kami" })}</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <Carousel
+        plugins={[Autoplay({ delay: 5000, stopOnInteraction: true })]}
+        className="w-full"
+        opts={{ loop: true }}
+      >
+        <CarouselContent>
+          {heroSlides && heroSlides.length > 0 ? heroSlides.map((slide) => (
+            <CarouselItem key={slide.id}>
+              <div
+                className="relative text-center py-36 md:py-56 bg-cover bg-center"
+                style={{ backgroundImage: `url(${slide.image_url || 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1973&auto=format&fit=crop'})` }}
+              >
+                <div className="absolute inset-0 bg-black/60"></div>
+                <div className="relative z-10 container">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+                    {language === 'id' ? slide.title_id : slide.title_en}
+                  </h1>
+                  <p className="mt-4 text-lg md:text-xl text-gray-200 max-w-3xl mx-auto">
+                    {language === 'id' ? slide.subtitle_id : slide.subtitle_en}
+                  </p>
+                  <div className="mt-8 flex flex-wrap justify-center gap-4">
+                    <Button asChild size="lg" className="shadow-lg">
+                      <Link to="/services">{t({ en: "Our Services", id: "Layanan Kami" })}</Link>
+                    </Button>
+                    <Button asChild size="lg" variant="secondary">
+                      <Link to="/contact">{t({ en: "Contact Us", id: "Hubungi Kami" })}</Link>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </CarouselItem>
+          )) : (
+            <CarouselItem>
+              <div className="text-center py-36 md:py-56 bg-secondary/40">
+                <div className="container">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-primary">
+                    {t({ en: "Welcome", id: "Selamat Datang" })}
+                  </h1>
+                  <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+                    {t({ en: "Please add a slide in the admin settings.", id: "Silakan tambahkan slide di pengaturan admin." })}
+                  </p>
+                </div>
+              </div>
+            </CarouselItem>
+          )}
+        </CarouselContent>
+        <CarouselPrevious className="absolute left-4 z-20 hidden md:inline-flex" />
+        <CarouselNext className="absolute right-4 z-20 hidden md:inline-flex" />
+      </Carousel>
 
       {/* About Us Section */}
       <section id="about" className="py-16 md:py-24">

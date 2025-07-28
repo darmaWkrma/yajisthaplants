@@ -12,7 +12,6 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-  FormDescription,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,12 +20,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { showSuccess, showError } from "@/utils/toast";
 import { useI18n } from "@/contexts/i18n";
 import { CompanyProfile } from "@/types/database";
+import HeroSlidesManager from "@/components/admin/settings/HeroSlidesManager";
 
 const formSchema = z.object({
-  hero_title_id: z.string().min(1, "Wajib diisi"),
-  hero_title_en: z.string().min(1, "Wajib diisi"),
-  hero_subtitle_id: z.string().min(1, "Wajib diisi"),
-  hero_subtitle_en: z.string().min(1, "Wajib diisi"),
   about_us_title_id: z.string().min(1, "Wajib diisi"),
   about_us_title_en: z.string().min(1, "Wajib diisi"),
   about_us_content_id: z.string().min(1, "Wajib diisi"),
@@ -59,10 +55,6 @@ const AdminSettingsPage = () => {
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      hero_title_id: '',
-      hero_title_en: '',
-      hero_subtitle_id: '',
-      hero_subtitle_en: '',
       about_us_title_id: '',
       about_us_title_en: '',
       about_us_content_id: '',
@@ -76,10 +68,6 @@ const AdminSettingsPage = () => {
   useEffect(() => {
     if (profile) {
       form.reset({
-        hero_title_id: profile['hero_title']?.value_id || '',
-        hero_title_en: profile['hero_title']?.value_en || '',
-        hero_subtitle_id: profile['hero_subtitle']?.value_id || '',
-        hero_subtitle_en: profile['hero_subtitle']?.value_en || '',
         about_us_title_id: profile['about_us_title']?.value_id || '',
         about_us_title_en: profile['about_us_title']?.value_en || '',
         about_us_content_id: profile['about_us_content']?.value_id || '',
@@ -94,8 +82,6 @@ const AdminSettingsPage = () => {
   const mutation = useMutation({
     mutationFn: async (values: SettingsFormValues) => {
       const updates = [
-        supabase.from('company_profile').update({ value_id: values.hero_title_id, value_en: values.hero_title_en }).eq('key', 'hero_title'),
-        supabase.from('company_profile').update({ value_id: values.hero_subtitle_id, value_en: values.hero_subtitle_en }).eq('key', 'hero_subtitle'),
         supabase.from('company_profile').update({ value_id: values.about_us_title_id, value_en: values.about_us_title_en }).eq('key', 'about_us_title'),
         supabase.from('company_profile').update({ value_id: values.about_us_content_id, value_en: values.about_us_content_en }).eq('key', 'about_us_content'),
         supabase.from('company_profile').update({ value_id: values.contact_email, value_en: values.contact_email }).eq('key', 'contact_email'),
@@ -130,25 +116,16 @@ const AdminSettingsPage = () => {
   }
 
   return (
-    <div>
-      <h1 className="text-3xl font-bold mb-2">{t({ en: "Site Settings", id: "Pengaturan Situs" })}</h1>
-      <p className="text-muted-foreground mb-6">{t({ en: "Manage general content across your website.", id: "Kelola konten umum di seluruh situs web Anda." })}</p>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold mb-2">{t({ en: "Site Settings", id: "Pengaturan Situs" })}</h1>
+        <p className="text-muted-foreground">{t({ en: "Manage general content across your website.", id: "Kelola konten umum di seluruh situs web Anda." })}</p>
+      </div>
       
+      <HeroSlidesManager />
+
       <Form {...form}>
         <form onSubmit={form.handleSubmit((d) => mutation.mutate(d))} className="space-y-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t({ en: "Hero Section", id: "Bagian Hero" })}</CardTitle>
-              <CardDescription>{t({ en: "Content for the main section of the homepage.", id: "Konten untuk bagian utama halaman beranda." })}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <FormField control={form.control} name="hero_title_id" render={({ field }) => (<FormItem><FormLabel>Judul (ID)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-              <FormField control={form.control} name="hero_title_en" render={({ field }) => (<FormItem><FormLabel>Title (EN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-              <FormField control={form.control} name="hero_subtitle_id" render={({ field }) => (<FormItem><FormLabel>Subjudul (ID)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
-              <FormField control={form.control} name="hero_subtitle_en" render={({ field }) => (<FormItem><FormLabel>Subtitle (EN)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
-            </CardContent>
-          </Card>
-
           <Card>
             <CardHeader>
               <CardTitle>{t({ en: "About Us Section", id: "Bagian Tentang Kami" })}</CardTitle>
