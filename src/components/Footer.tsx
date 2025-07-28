@@ -1,12 +1,29 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { CompanyProfile } from "@/types/database";
 import { MadeWithDyad } from "./made-with-dyad";
 import { Leaf, Instagram, Facebook, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
 
+const fetchCompanyProfile = async (): Promise<CompanyProfile> => {
+  const { data, error } = await supabase.from("company_profile").select("key, value_en");
+  if (error) throw new Error(error.message);
+  return data.reduce((acc, item) => {
+    acc[item.key] = item;
+    return acc;
+  }, {} as CompanyProfile);
+};
+
 const Footer = () => {
+  const { data: profile } = useQuery({
+    queryKey: ["company_profile"],
+    queryFn: fetchCompanyProfile,
+  });
+
   const socialLinks = [
-    { href: "#", icon: Instagram, label: "Instagram" },
-    { href: "#", icon: Facebook, label: "Facebook" },
-    { href: "#", icon: Youtube, label: "TikTok" },
+    { href: profile?.['social_instagram']?.value_en || '#', icon: Instagram, label: "Instagram" },
+    { href: profile?.['social_facebook']?.value_en || '#', icon: Facebook, label: "Facebook" },
+    { href: profile?.['social_tiktok']?.value_en || '#', icon: Youtube, label: "TikTok" },
   ];
 
   return (
@@ -34,16 +51,18 @@ const Footer = () => {
             <h3 className="font-semibold text-lg mb-4">Follow Us</h3>
             <div className="flex space-x-4">
               {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="text-gray-400 hover:text-white"
-                >
-                  <social.icon className="h-6 w-6" />
-                </a>
+                social.href && social.href !== '#' && (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="text-gray-400 hover:text-white"
+                  >
+                    <social.icon className="h-6 w-6" />
+                  </a>
+                )
               ))}
             </div>
           </div>
