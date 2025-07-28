@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -57,20 +58,38 @@ const AdminSettingsPage = () => {
 
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(formSchema),
-    values: {
-      hero_title_id: profile?.['hero_title']?.value_id || '',
-      hero_title_en: profile?.['hero_title']?.value_en || '',
-      hero_subtitle_id: profile?.['hero_subtitle']?.value_id || '',
-      hero_subtitle_en: profile?.['hero_subtitle']?.value_en || '',
-      about_us_title_id: profile?.['about_us_title']?.value_id || '',
-      about_us_title_en: profile?.['about_us_title']?.value_en || '',
-      about_us_content_id: profile?.['about_us_content']?.value_id || '',
-      about_us_content_en: profile?.['about_us_content']?.value_en || '',
-      contact_email: profile?.['contact_email']?.value_en || '',
-      contact_phone: profile?.['contact_phone']?.value_en || '',
-      address: profile?.['address']?.value_en || '',
+    defaultValues: {
+      hero_title_id: '',
+      hero_title_en: '',
+      hero_subtitle_id: '',
+      hero_subtitle_en: '',
+      about_us_title_id: '',
+      about_us_title_en: '',
+      about_us_content_id: '',
+      about_us_content_en: '',
+      contact_email: '',
+      contact_phone: '',
+      address: '',
     },
   });
+
+  useEffect(() => {
+    if (profile) {
+      form.reset({
+        hero_title_id: profile['hero_title']?.value_id || '',
+        hero_title_en: profile['hero_title']?.value_en || '',
+        hero_subtitle_id: profile['hero_subtitle']?.value_id || '',
+        hero_subtitle_en: profile['hero_subtitle']?.value_en || '',
+        about_us_title_id: profile['about_us_title']?.value_id || '',
+        about_us_title_en: profile['about_us_title']?.value_en || '',
+        about_us_content_id: profile['about_us_content']?.value_id || '',
+        about_us_content_en: profile['about_us_content']?.value_en || '',
+        contact_email: profile['contact_email']?.value_en || '',
+        contact_phone: profile['contact_phone']?.value_en || '',
+        address: profile['address']?.value_en || '',
+      });
+    }
+  }, [profile, form.reset]);
 
   const mutation = useMutation({
     mutationFn: async (values: SettingsFormValues) => {
@@ -139,7 +158,7 @@ const AdminSettingsPage = () => {
               <FormField control={form.control} name="about_us_title_id" render={({ field }) => (<FormItem><FormLabel>Judul (ID)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="about_us_title_en" render={({ field }) => (<FormItem><FormLabel>Title (EN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="about_us_content_id" render={({ field }) => (<FormItem><FormLabel>Konten (ID)</FormLabel><FormControl><Textarea rows={5} {...field} /></FormControl><FormMessage /></FormItem>)} />
-              <FormField control={form.control} name="about_us_content_en" render={({ field }) => (<FormItem><FormLabel>Content (EN)</FormLabel><FormControl><Textarea rows={5} {...field} /></FormControl><FormMessage /></FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="about_us_content_en" render={({ field }) => (<FormItem><FormLabel>Content (EN)</FormLabel><FormControl><Textarea rows={5} {...field} /></FormControl><FormMessage /></FormItem>)} />
             </CardContent>
           </Card>
 
