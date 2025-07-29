@@ -33,8 +33,8 @@ const ClientTrustSection = () => {
                   key={client.id}
                   src={client.image_url}
                   alt={client.name}
-                  className="h-10 w-auto object-contain"
-                  style={{ filter: 'grayscale(100%)', opacity: 0.6 }}
+                  className="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110"
+                  style={{ filter: 'grayscale(100%)', opacity: 0.7, mixBlendMode: 'multiply' }}
                 />
               ) : (
                 <span key={client.id} className="text-xl font-bold text-gray-400">
@@ -43,7 +43,7 @@ const ClientTrustSection = () => {
               )
             ))
           ) : (
-            <span className="text-xl font-bold text-gray-400">Your Future Clients</span>
+            <p className="text-muted-foreground">{t({ en: "Your future clients will be displayed here.", id: "Klien masa depan Anda akan ditampilkan di sini." })}</p>
           )}
         </div>
       </div>
