@@ -67,20 +67,29 @@ const AdminSettingsPage = () => {
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      about_us_title_id: '', about_us_title_en: '',
-      about_us_content_id: '', about_us_content_en: '',
-      mission_title_id: '', mission_title_en: '',
-      mission_content_id: '', mission_content_en: '',
-      vision_title_id: '', vision_title_en: '',
-      vision_content_id: '', vision_content_en: '',
-      contact_email: '', contact_phone: '',
-      address: '', social_instagram: '',
-      social_facebook: '', social_tiktok: '',
+      about_us_title_id: "Kisah di Balik Keunggulan Lanskap Kami",
+      about_us_title_en: "The Story Behind Our Landscaping Excellence",
+      about_us_content_id: "Didirikan dengan hasrat terhadap alam dan desain, perusahaan kami telah berkembang dari tim lokal kecil menjadi layanan lanskap terkemuka. Kami percaya setiap ruang luar memiliki potensi untuk menjadi tempat perlindungan yang indah dan menenangkan.",
+      about_us_content_en: "Founded with a passion for nature and design, our company has grown from a small local team to a leading landscaping service. We believe every outdoor space has the potential to be a beautiful and calming sanctuary.",
+      mission_title_id: "Misi Kami",
+      mission_title_en: "Our Mission",
+      mission_content_id: "Menciptakan lanskap yang indah dan berkelanjutan yang memperkaya kehidupan, menghubungkan orang dengan alam, dan meningkatkan nilai properti.",
+      mission_content_en: "To create beautiful and sustainable landscapes that enrich lives, connect people with nature, and enhance property value.",
+      vision_title_id: "Visi Kami",
+      vision_title_en: "Our Vision",
+      vision_content_id: "Menjadi mitra lanskap yang paling tepercaya dan inovatif di wilayah ini, terkenal dengan desain kreatif, pengerjaan berkualitas, dan layanan pelanggan yang luar biasa.",
+      vision_content_en: "To be the most trusted and innovative landscaping partner in the region, renowned for our creative designs, quality craftsmanship, and exceptional customer service.",
+      contact_email: "kontak@yajisthaplant.com",
+      contact_phone: "+62 812 3456 7890",
+      address: "Jl. Kebun Raya No. 123, Jakarta, Indonesia",
+      social_instagram: "https://instagram.com/yajisthaplant",
+      social_facebook: "https://facebook.com/yajisthaplant",
+      social_tiktok: "https://tiktok.com/@yajisthaplant",
     },
   });
 
   useEffect(() => {
-    if (profile) {
+    if (profile && Object.keys(profile).length > 0) {
       form.reset({
         about_us_title_id: profile['about_us_title']?.value_id || '',
         about_us_title_en: profile['about_us_title']?.value_en || '',
@@ -102,7 +111,7 @@ const AdminSettingsPage = () => {
         social_tiktok: profile['social_tiktok']?.value_en || '',
       });
     }
-  }, [profile, form.reset]);
+  }, [profile, form]);
 
   const mutation = useMutation({
     mutationFn: async (values: SettingsFormValues) => {
@@ -186,7 +195,7 @@ const AdminSettingsPage = () => {
               <FormField control={form.control} name="mission_content_en" render={({ field }) => (<FormItem><FormLabel>Mission Content (EN)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
               <hr className="my-4"/>
               <FormField control={form.control} name="vision_title_id" render={({ field }) => (<FormItem><FormLabel>Judul Visi (ID)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-              <FormField control={form.control} name="vision_title_en" render={({ field }) => (<FormItem><FormLabel>Vision Title (EN)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="vision_title_en" render={({ field }) => (<FormItem><FormLabel>Vision Title (EN)</Label><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="vision_content_id" render={({ field }) => (<FormItem><FormLabel>Konten Visi (ID)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="vision_content_en" render={({ field }) => (<FormItem><FormLabel>Vision Content (EN)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
             </CardContent>
@@ -200,8 +209,8 @@ const AdminSettingsPage = () => {
             <CardContent className="space-y-4">
               <FormField control={form.control} name="contact_email" render={({ field }) => (<FormItem><FormLabel>Email</FormLabel><FormControl><Input type="email" {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="contact_phone" render={({ field }) => (<FormItem><FormLabel>Telepon</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-              <FormField control={form.control} name="address" render={({ field }) => (<FormItem><FormLabel>Alamat</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
-              <FormField control={form.control} name="social_instagram" render={({ field }) => (<FormItem><FormLabel>Instagram URL</FormLabel><FormControl><Input placeholder="https://instagram.com/username" {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="address" render={({ field }) => (<FormItem><FormLabel>Alamat</Label><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="social_instagram" render={({ field }) => (<FormItem><FormLabel>Instagram URL</FormLabel><FormControl><Input placeholder="https://instagram.com/username" {...field} /></FormControl><FormMessage /></FormMessage>)} />
               <FormField control={form.control} name="social_facebook" render={({ field }) => (<FormItem><FormLabel>Facebook URL</FormLabel><FormControl><Input placeholder="https://facebook.com/username" {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="social_tiktok" render={({ field }) => (<FormItem><FormLabel>TikTok URL</FormLabel><FormControl><Input placeholder="https://tiktok.com/@username" {...field} /></FormControl><FormMessage /></FormItem>)} />
             </CardContent>
