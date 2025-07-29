@@ -5,6 +5,8 @@ import { useI18n } from "@/contexts/i18n";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "../ui/skeleton";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { AlertTriangle } from "lucide-react";
 
 const fetchTestimonials = async (): Promise<Project[]> => {
   const { data, error } = await supabase
@@ -24,7 +26,7 @@ const getInitials = (name: string | null | undefined) => {
 
 const TestimonialSection = () => {
   const { t, language } = useI18n();
-  const { data: testimonials, isLoading } = useQuery({
+  const { data: testimonials, isLoading, isError } = useQuery({
     queryKey: ["testimonials"],
     queryFn: fetchTestimonials,
   });
@@ -49,8 +51,18 @@ const TestimonialSection = () => {
                 </CardContent>
               </Card>
             ))
-          ) : (
-            testimonials?.map((testimonial, index) => (
+          ) : isError ? (
+            <div className="md:col-span-2">
+              <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertTitle>{t({ en: "Error", id: "Kesalahan" })}</AlertTitle>
+                <AlertDescription>
+                  {t({ en: "Could not load testimonials.", id: "Tidak dapat memuat testimoni." })}
+                </AlertDescription>
+              </Alert>
+            </div>
+          ) : testimonials && testimonials.length > 0 ? (
+            testimonials.map((testimonial, index) => (
               <Card key={index} className="p-6">
                 <CardContent className="p-0">
                   <div className="flex items-center mb-4">
@@ -65,6 +77,10 @@ const TestimonialSection = () => {
                 </CardContent>
               </Card>
             ))
+          ) : (
+            <div className="md:col-span-2 text-center text-muted-foreground">
+              {t({ en: "No testimonials yet.", id: "Belum ada testimoni." })}
+            </div>
           )}
         </div>
       </div>
