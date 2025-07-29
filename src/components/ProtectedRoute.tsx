@@ -3,7 +3,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { Skeleton } from './ui/skeleton';
 
 const ProtectedRoute = () => {
-  const { profile, loading } = useAuth();
+  const { session, profile, loading } = useAuth();
 
   if (loading) {
     return (
@@ -13,7 +13,7 @@ const ProtectedRoute = () => {
     );
   }
 
-  if (!profile || profile.role !== 'admin') {
+  if (!session || !profile || profile.role !== 'admin') {
     return <Navigate to="/login" replace />;
   }
 
