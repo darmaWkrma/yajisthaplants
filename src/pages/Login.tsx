@@ -5,10 +5,17 @@ import { Navigate, Link } from 'react-router-dom';
 import { Leaf } from 'lucide-react';
 
 const LoginPage = () => {
-  const { session, profile } = useAuth();
+  const { session, profile, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Leaf className="h-8 w-8 text-primary animate-spin" />
+      </div>
+    );
+  }
 
   if (session) {
-    // Redirect to admin dashboard if role is admin, otherwise to home
     return <Navigate to={profile?.role === 'admin' ? '/admin/dashboard' : '/'} replace />;
   }
 

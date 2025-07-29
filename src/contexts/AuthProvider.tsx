@@ -25,76 +25,36 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let isMounted = true;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      setSession(session);
+      setUser(session?.user ?? null);
 
-    const getSessionAndProfile = async () => {
-      try {
-        const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-        if (sessionError) throw sessionError;
-        
-        if (isMounted) {
-            setSession(session);
-            setUser(session?.user ?? null);
-            if (session?.user) {
-                const { data: profileData, error: profileError } = await supabase
-                    .from('profiles')
-                    .select('*')
-                    .eq('id', session.user.id)
-                    .single();
-                if (profileError) {
-                  console.error("Error fetching profile:", profileError.message);
-                  setProfile(null);
-                } else {
-                  setProfile(profileData);
-                }
-            } else {
-                setProfile(null);
-            }
-        }
-      } catch (error) {
-        console.error("Error in getSessionAndProfile:", error);
-        if (isMounted) {
+      if (session?.user) {
+        try {
+          const { data: profileData, error } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', session.user.id)
+            .single();
+          
+          if (error) {
+            console.error("Error fetching profile:", error.message);
             setProfile(null);
+          } else {
+            setProfile(profileData);
+          }
+        } catch (e) {
+          console.error("Exception fetching profile:", e);
+          setProfile(null);
         }
-      } finally {
-        if (isMounted) {
-            setLoading(false);
-        }
+      } else {
+        setProfile(null);
       }
-    };
-
-    getSessionAndProfile();
-
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (_event, session) => {
-        if (!isMounted) return;
-        setSession(session);
-        setUser(session?.user ?? null);
-        
-        if (session?.user) {
-            try {
-                const { data: profileData, error } = await supabase
-                    .from('profiles')
-                    .select('*')
-                    .eq('id', session.user.id)
-                    .single();
-                if (error) {
-                  console.error("Error fetching profile on auth state change:", error.message);
-                  if (isMounted) setProfile(null);
-                } else {
-                  if (isMounted) setProfile(profileData);
-                }
-            } catch (error) {
-                console.error("Unhandled error in onAuthStateChange:", error);
-                if (isMounted) setProfile(null);
-            }
-        } else {
-            if (isMounted) setProfile(null);
-        }
+      setLoading(false);
     });
 
     return () => {
-      isMounted = false;
-      authListener.subscription.unsubscribe();
+      subscription.unsubscribe();
     };
   }, []);
 
