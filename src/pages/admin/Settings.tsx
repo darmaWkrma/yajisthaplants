@@ -28,6 +28,7 @@ const formSchema = z.object({
   about_us_title_en: z.string().min(1, "Wajib diisi"),
   about_us_content_id: z.string().min(1, "Wajib diisi"),
   about_us_content_en: z.string().min(1, "Wajib diisi"),
+  about_us_image: z.string().url().optional().or(z.literal('')),
   mission_title_id: z.string().min(1, "Wajib diisi"),
   mission_title_en: z.string().min(1, "Wajib diisi"),
   mission_content_id: z.string().min(1, "Wajib diisi"),
@@ -71,6 +72,7 @@ const AdminSettingsPage = () => {
       about_us_title_en: "The Story Behind Our Landscaping Excellence",
       about_us_content_id: "Didirikan dengan hasrat terhadap alam dan desain, perusahaan kami telah berkembang dari tim lokal kecil menjadi layanan lanskap terkemuka. Kami percaya setiap ruang luar memiliki potensi untuk menjadi tempat perlindungan yang indah dan menenangkan.",
       about_us_content_en: "Founded with a passion for nature and design, our company has grown from a small local team to a leading landscaping service. We believe every outdoor space has the potential to be a beautiful and calming sanctuary.",
+      about_us_image: "",
       mission_title_id: "Misi Kami",
       mission_title_en: "Our Mission",
       mission_content_id: "Menciptakan lanskap yang indah dan berkelanjutan yang memperkaya kehidupan, menghubungkan orang dengan alam, dan meningkatkan nilai properti.",
@@ -95,6 +97,7 @@ const AdminSettingsPage = () => {
         about_us_title_en: profile['about_us_title']?.value_en || '',
         about_us_content_id: profile['about_us_content']?.value_id || '',
         about_us_content_en: profile['about_us_content']?.value_en || '',
+        about_us_image: profile['about_us_image']?.value_en || '',
         mission_title_id: profile['mission_title']?.value_id || '',
         mission_title_en: profile['mission_title']?.value_en || '',
         mission_content_id: profile['mission_content']?.value_id || '',
@@ -118,6 +121,7 @@ const AdminSettingsPage = () => {
       const rowsToUpsert = [
         { key: 'about_us_title', value_id: values.about_us_title_id, value_en: values.about_us_title_en },
         { key: 'about_us_content', value_id: values.about_us_content_id, value_en: values.about_us_content_en },
+        { key: 'about_us_image', value_id: values.about_us_image, value_en: values.about_us_image },
         { key: 'mission_title', value_id: values.mission_title_id, value_en: values.mission_title_en },
         { key: 'mission_content', value_id: values.mission_content_id, value_en: values.mission_content_en },
         { key: 'vision_title', value_id: values.vision_title_id, value_en: values.vision_title_en },
@@ -139,6 +143,7 @@ const AdminSettingsPage = () => {
     onSuccess: () => {
       showSuccess(t({ en: "Settings updated successfully!", id: "Pengaturan berhasil diperbarui!" }));
       queryClient.invalidateQueries({ queryKey: ["company_profile"] });
+      queryClient.invalidateQueries({ queryKey: ["about_section_data"] });
     },
     onError: (error) => {
       showError(t({ en: "An error occurred", id: "Terjadi kesalahan" }) + `: ${error.message}`);
@@ -223,6 +228,19 @@ const AdminSettingsPage = () => {
                     <FormLabel>Content (EN)</FormLabel>
                     <FormControl>
                       <Textarea rows={5} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="about_us_image"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Image URL</FormLabel>
+                    <FormControl>
+                      <Input placeholder="https://example.com/image.jpg" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

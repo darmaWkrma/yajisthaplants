@@ -1,57 +1,49 @@
-import { useEffect, useState } from "react";
-import { useTranslation } from "@/context/TranslationContext";
+import { useI18n } from "@/contexts/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useQuery } from "@tanstack/react-query";
+import { CompanyProfile } from "@/types/database";
 
-interface CompanyProfile {
-  about_us_title?: string;
-  about_us_description?: string;
-  about_us_image?: string;
-}
+const fetchAboutData = async (): Promise<CompanyProfile> => {
+  const { data, error } = await supabase
+    .from("company_profile")
+    .select("key, value_en, value_id")
+    .in('key', ['about_us_title', 'about_us_content', 'about_us_image']);
+
+  if (error) throw error;
+
+  return data.reduce((acc, item) => {
+    acc[item.key] = item;
+    return acc;
+  }, {} as CompanyProfile);
+};
 
 const AboutSection = () => {
-  const { language } = useTranslation();
-  const [profile, setProfile] = useState<CompanyProfile>({});
-  const [loading, setLoading] = useState(true);
+  const { language } = useI18n();
+  const { data: profile, isLoading } = useQuery({
+    queryKey: ["about_section_data"],
+    queryFn: fetchAboutData,
+  });
 
-  useEffect(() => {
-    const fetchCompanyProfile = async () => {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from("company_profile")
-        .select("key, value_en, value_id")
-        .in('key', ['about_us_title', 'about_us_description', 'about_us_image']);
+  const getProfileValue = (key: string, fallback: string = '') => {
+    if (!profile || !profile[key]) return fallback;
+    if (key === 'about_us_image') {
+      return profile[key].value_en || fallback;
+    }
+    const value = language === 'id' ? profile[key].value_id : profile[key].value_en;
+    return value || (language === 'id' ? profile[key].value_en : profile[key].value_id) || fallback;
+  };
 
-      if (error) {
-        console.error("Error fetching company profile:", error);
-      } else {
-        const profileData = data.reduce((acc, item) => {
-          // For image, use value_en as it's not language-specific
-          if (item.key === 'about_us_image') {
-            acc[item.key] = item.value_en || item.value_id;
-          } else {
-            acc[item.key] = language === 'id' ? item.value_id : item.value_en;
-          }
-          return acc;
-        }, {} as { [key: string]: string });
-        setProfile(profileData);
-      }
-      setLoading(false);
-    };
-
-    fetchCompanyProfile();
-  }, [language]);
-
-  const title = profile.about_us_title;
-  const description = profile.about_us_description;
-  const imageUrl = profile.about_us_image || "https://images.unsplash.com/photo-1587334274328-64186a80a93d?q=80&w=1974&auto=format&fit=crop";
+  const title = getProfileValue('about_us_title');
+  const description = getProfileValue('about_us_content');
+  const imageUrl = getProfileValue('about_us_image', "https://images.unsplash.com/photo-1587334274328-64186a80a93d?q=80&w=1974&auto=format&fit=crop");
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-gray-50 dark:bg-gray-950">
+    <section id="about" className="py-16 md:py-24 bg-white dark:bg-gray-950">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="w-full md:h-[450px] h-[300px]">
-            {loading ? (
+            {isLoading ? (
               <Skeleton className="w-full h-full rounded-lg" />
             ) : (
               <img
@@ -62,7 +54,7 @@ const AboutSection = () => {
             )}
           </div>
           <div className="prose lg:prose-lg dark:prose-invert max-w-none">
-            {loading ? (
+            {isLoading ? (
               <>
                 <Skeleton className="h-10 w-3/4 mb-4" />
                 <Skeleton className="h-6 w-full mb-2" />
