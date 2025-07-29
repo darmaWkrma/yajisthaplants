@@ -16,20 +16,23 @@ const fetchCompanyProfile = async (): Promise<CompanyProfile> => {
 };
 
 const AboutSection = () => {
-  const { language } = useI18n();
+  const { t, language } = useI18n();
   const { data: profile, isLoading } = useQuery({
     queryKey: ["company_profile"],
     queryFn: fetchCompanyProfile,
   });
 
-  const getProfileValue = (key: string, lang: 'id' | 'en') => profile?.[key]?.[lang === 'id' ? 'value_id' : 'value_en'];
+  const getProfileValue = (key: string) => {
+    if (!profile || !profile[key]) return '';
+    return language === 'id' ? profile[key].value_id : profile[key].value_en;
+  }
 
-  const title = getProfileValue('about_us_title', language);
-  const content = getProfileValue('about_us_content', language);
-  const missionTitle = getProfileValue('mission_title', language);
-  const missionContent = getProfileValue('mission_content', language);
-  const visionTitle = getProfileValue('vision_title', language);
-  const visionContent = getProfileValue('vision_content', language);
+  const title = getProfileValue('about_us_title');
+  const content = getProfileValue('about_us_content');
+  const missionTitle = getProfileValue('mission_title');
+  const missionContent = getProfileValue('mission_content');
+  const visionTitle = getProfileValue('vision_title');
+  const visionContent = getProfileValue('vision_content');
 
   return (
     <section className="py-24 bg-white">
@@ -52,10 +55,10 @@ const AboutSection = () => {
           ) : (
             <>
               <h2 className="text-3xl md:text-4xl font-bold text-brand-dark-green">
-                {title || "The Story Behind Our Landscaping Excellence"}
+                {title || t({ en: "The Story Behind Our Landscaping Excellence", id: "Kisah di Balik Keunggulan Lanskap Kami" })}
               </h2>
               <p className="mt-4 text-gray-600">
-                {content || "Founded with a passion for nature and design, our company has grown from a small local team to a leading landscaping service. We believe every outdoor space has the potential to be a sanctuary."}
+                {content || t({ en: "Founded with a passion for nature and design, our company has grown from a small local team to a leading landscaping service. We believe every outdoor space has the potential to be a sanctuary.", id: "Didirikan dengan hasrat terhadap alam dan desain, perusahaan kami telah berkembang dari tim lokal kecil menjadi layanan lanskap terkemuka. Kami percaya setiap ruang luar memiliki potensi untuk menjadi tempat perlindungan." })}
               </p>
             </>
           )}
@@ -70,19 +73,19 @@ const AboutSection = () => {
                 <Card>
                   <CardHeader className="flex-row items-center gap-4">
                     <Target className="w-8 h-8 text-primary" />
-                    <CardTitle>{missionTitle || "Our Mission"}</CardTitle>
+                    <CardTitle>{missionTitle || t({ en: "Our Mission", id: "Misi Kami" })}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    {missionContent || "To create beautiful and sustainable landscapes that enrich lives and connect people with nature."}
+                    {missionContent || t({ en: "To create beautiful and sustainable landscapes that enrich lives and connect people with nature.", id: "Menciptakan lanskap yang indah dan berkelanjutan yang memperkaya kehidupan dan menghubungkan orang dengan alam." })}
                   </CardContent>
                 </Card>
                 <Card>
                   <CardHeader className="flex-row items-center gap-4">
                     <Eye className="w-8 h-8 text-primary" />
-                    <CardTitle>{visionTitle || "Our Vision"}</CardTitle>
+                    <CardTitle>{visionTitle || t({ en: "Our Vision", id: "Visi Kami" })}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    {visionContent || "To be the most trusted and innovative landscaping partner, renowned for our design and quality."}
+                    {visionContent || t({ en: "To be the most trusted and innovative landscaping partner, renowned for our design and quality.", id: "Menjadi mitra lanskap yang paling tepercaya dan inovatif, terkenal dengan desain dan kualitas kami." })}
                   </CardContent>
                 </Card>
               </>
