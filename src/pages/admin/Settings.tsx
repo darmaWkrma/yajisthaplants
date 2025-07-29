@@ -212,7 +212,7 @@ const AdminSettingsPage = () => {
               <FormField control={form.control} name="address" render={({ field }) => (<FormItem><FormLabel>Alamat</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="social_instagram" render={({ field }) => (<FormItem><FormLabel>Instagram URL</FormLabel><FormControl><Input placeholder="https://instagram.com/username" {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="social_facebook" render={({ field }) => (<FormItem><FormLabel>Facebook URL</FormLabel><FormControl><Input placeholder="https://facebook.com/username" {...field} /></FormControl><FormMessage /></FormItem>)} />
-              <FormField control={form.control} name="social_tiktok" render={({ field }) => (<FormItem><FormLabel>TikTok URL</FormLabel><FormControl><Input placeholder="https://tiktok.com/@username" {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="social_tiktok" render={({ field }) => (<FormItem><FormLabel>TikTok URL</Label><FormControl><Input placeholder="https://tiktok.com/@username" {...field} /></FormControl><FormMessage /></FormItem>)} />
             </CardContent>
           </Card>
 
