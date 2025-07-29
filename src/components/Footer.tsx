@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { CompanyProfile } from "@/types/database";
-import { MadeWithDyad } from "./made-with-dyad";
+import { MadeWithKrama } from "./made-with-krama";
 import { Leaf, Instagram, Facebook, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useI18n } from "@/contexts/i18n";
@@ -82,7 +82,7 @@ const Footer = () => {
         </div>
         <div className="mt-8 border-t border-border pt-6 text-center text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Yajistha Plant. {t({ en: "All rights reserved.", id: "Hak cipta dilindungi." })}</p>
-          <MadeWithDyad />
+          <MadeWithKrama />
         </div>
       </div>
     </footer>
