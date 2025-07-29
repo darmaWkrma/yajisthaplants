@@ -42,14 +42,14 @@ const AboutSection = () => {
     <section id="about" className="py-16 md:py-24 bg-white dark:bg-gray-950">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="w-full md:h-[450px] h-[300px]">
+          <div className="w-full">
             {isLoading ? (
-              <Skeleton className="w-full h-full rounded-lg" />
+              <Skeleton className="w-full aspect-[4/3] rounded-lg" />
             ) : (
               <img
                 src={imageUrl}
                 alt={title || "About Us"}
-                className="rounded-lg shadow-xl object-cover w-full h-full"
+                className="rounded-lg shadow-xl object-cover w-full aspect-[4/3]"
               />
             )}
           </div>
