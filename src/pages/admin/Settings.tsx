@@ -106,24 +106,26 @@ const AdminSettingsPage = () => {
 
   const mutation = useMutation({
     mutationFn: async (values: SettingsFormValues) => {
-      const updates = [
-        supabase.from('company_profile').upsert({ key: 'about_us_title', value_id: values.about_us_title_id, value_en: values.about_us_title_en }),
-        supabase.from('company_profile').upsert({ key: 'about_us_content', value_id: values.about_us_content_id, value_en: values.about_us_content_en }),
-        supabase.from('company_profile').upsert({ key: 'mission_title', value_id: values.mission_title_id, value_en: values.mission_title_en }),
-        supabase.from('company_profile').upsert({ key: 'mission_content', value_id: values.mission_content_id, value_en: values.mission_content_en }),
-        supabase.from('company_profile').upsert({ key: 'vision_title', value_id: values.vision_title_id, value_en: values.vision_title_en }),
-        supabase.from('company_profile').upsert({ key: 'vision_content', value_id: values.vision_content_id, value_en: values.vision_content_en }),
-        supabase.from('company_profile').upsert({ key: 'contact_email', value_id: values.contact_email, value_en: values.contact_email }),
-        supabase.from('company_profile').upsert({ key: 'contact_phone', value_id: values.contact_phone, value_en: values.contact_phone }),
-        supabase.from('company_profile').upsert({ key: 'address', value_id: values.address, value_en: values.address }),
-        supabase.from('company_profile').upsert({ key: 'social_instagram', value_id: values.social_instagram, value_en: values.social_instagram }),
-        supabase.from('company_profile').upsert({ key: 'social_facebook', value_id: values.social_facebook, value_en: values.social_facebook }),
-        supabase.from('company_profile').upsert({ key: 'social_tiktok', value_id: values.social_tiktok, value_en: values.social_tiktok }),
+      const rowsToUpsert = [
+        { key: 'about_us_title', value_id: values.about_us_title_id, value_en: values.about_us_title_en },
+        { key: 'about_us_content', value_id: values.about_us_content_id, value_en: values.about_us_content_en },
+        { key: 'mission_title', value_id: values.mission_title_id, value_en: values.mission_title_en },
+        { key: 'mission_content', value_id: values.mission_content_id, value_en: values.mission_content_en },
+        { key: 'vision_title', value_id: values.vision_title_id, value_en: values.vision_title_en },
+        { key: 'vision_content', value_id: values.vision_content_id, value_en: values.vision_content_en },
+        { key: 'contact_email', value_id: values.contact_email, value_en: values.contact_email },
+        { key: 'contact_phone', value_id: values.contact_phone, value_en: values.contact_phone },
+        { key: 'address', value_id: values.address, value_en: values.address },
+        { key: 'social_instagram', value_id: values.social_instagram, value_en: values.social_instagram },
+        { key: 'social_facebook', value_id: values.social_facebook, value_en: values.social_facebook },
+        { key: 'social_tiktok', value_id: values.social_tiktok, value_en: values.social_tiktok },
       ];
-      
-      const results = await Promise.all(updates);
-      const firstError = results.find(res => res.error)?.error;
-      if (firstError) throw firstError;
+
+      const { error } = await supabase.from('company_profile').upsert(rowsToUpsert, {
+        onConflict: 'key',
+      });
+
+      if (error) throw error;
     },
     onSuccess: () => {
       showSuccess(t({ en: "Settings updated successfully!", id: "Pengaturan berhasil diperbarui!" }));
