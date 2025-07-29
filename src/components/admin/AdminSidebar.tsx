@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { LayoutDashboard, Briefcase, FolderKanban, Settings, LogOut, Leaf } from 'lucide-react';
@@ -14,7 +14,6 @@ const adminNavLinks = [
 ];
 
 const AdminSidebar = () => {
-  const navigate = useNavigate();
   const { t } = useI18n();
   const queryClient = useQueryClient();
 
@@ -25,7 +24,6 @@ const AdminSidebar = () => {
       console.error('Error logging out:', error);
     } else {
       queryClient.clear();
-      navigate('/login');
     }
   };
 

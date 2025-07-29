@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/contexts/i18n";
 import { Globe, Menu, Leaf, LogOut } from "lucide-react";
@@ -27,7 +27,6 @@ const navLinks = [
 const Header = () => {
   const { language, setLanguage, t } = useI18n();
   const { user, profile } = useAuth();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   const toggleLanguage = () => {
@@ -41,7 +40,6 @@ const Header = () => {
       console.error("Error logging out:", error);
     } else {
       queryClient.clear();
-      navigate('/login');
     }
   };
 
