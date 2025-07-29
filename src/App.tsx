@@ -19,44 +19,47 @@ import AdminServicesPage from "./pages/admin/Services";
 import AdminProjectsPage from "./pages/admin/Projects";
 import AdminSettingsPage from "./pages/admin/Settings";
 import AdminMessagesPage from "./pages/admin/Messages";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <I18nProvider>
-          <AuthProvider>
-            <Routes>
-              <Route path="/" element={<SharedLayout />}>
-                <Route index element={<Index />} />
-                <Route path="services" element={<ServicesPage />} />
-                <Route path="projects" element={<ProjectsPage />} />
-                <Route path="contact" element={<ContactPage />} />
-              </Route>
-              <Route path="/login" element={<LoginPage />} />
-              
-              <Route path="/admin" element={<ProtectedRoute />}>
-                <Route element={<AdminLayout />}>
-                  <Route index element={<Navigate to="/admin/dashboard" replace />} />
-                  <Route path="dashboard" element={<AdminDashboard />} />
-                  <Route path="services" element={<AdminServicesPage />} />
-                  <Route path="projects" element={<AdminProjectsPage />} />
-                  <Route path="messages" element={<AdminMessagesPage />} />
-                  <Route path="settings" element={<AdminSettingsPage />} />
+  <ErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <I18nProvider>
+            <AuthProvider>
+              <Routes>
+                <Route path="/" element={<SharedLayout />}>
+                  <Route index element={<Index />} />
+                  <Route path="services" element={<ServicesPage />} />
+                  <Route path="projects" element={<ProjectsPage />} />
+                  <Route path="contact" element={<ContactPage />} />
                 </Route>
-              </Route>
+                <Route path="/login" element={<LoginPage />} />
+                
+                <Route path="/admin" element={<ProtectedRoute />}>
+                  <Route element={<AdminLayout />}>
+                    <Route index element={<Navigate to="/admin/dashboard" replace />} />
+                    <Route path="dashboard" element={<AdminDashboard />} />
+                    <Route path="services" element={<AdminServicesPage />} />
+                    <Route path="projects" element={<AdminProjectsPage />} />
+                    <Route path="messages" element={<AdminMessagesPage />} />
+                    <Route path="settings" element={<AdminSettingsPage />} />
+                  </Route>
+                </Route>
 
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </AuthProvider>
-        </I18nProvider>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </AuthProvider>
+          </I18nProvider>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </ErrorBoundary>
 );
 
 export default App;
