@@ -5,9 +5,9 @@ import { TrustedClient } from "@/types/database";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PlusCircle, Edit, Trash } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { PlusCircle, Edit, Trash, ImageOff } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { showSuccess, showError } from "@/utils/toast";
 import { useI18n } from "@/contexts/i18n";
 import ClientForm from "./ClientForm";
@@ -38,6 +38,7 @@ const TrustedClientsManager = () => {
     onSuccess: () => {
       showSuccess(t({ en: "Client deleted successfully!", id: "Klien berhasil dihapus!" }));
       queryClient.invalidateQueries({ queryKey: ["trusted_clients"] });
+      queryClient.invalidateQueries({ queryKey: ["trusted_clients_public"] });
       setIsAlertOpen(false);
     },
     onError: (error) => {
@@ -64,7 +65,7 @@ const TrustedClientsManager = () => {
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
           <CardTitle>{t({ en: "Trusted Clients", id: "Klien Terpercaya" })}</CardTitle>
-          <CardDescription>{t({ en: "Manage the client names shown on the homepage.", id: "Kelola nama klien yang ditampilkan di beranda." })}</CardDescription>
+          <CardDescription>{t({ en: "Manage the client logos shown on the homepage.", id: "Kelola logo klien yang ditampilkan di beranda." })}</CardDescription>
         </div>
         <Button onClick={() => handleOpenForm()}><PlusCircle className="mr-2 h-4 w-4" />{t({ en: "Add Client", id: "Tambah Klien" })}</Button>
       </CardHeader>
@@ -72,7 +73,16 @@ const TrustedClientsManager = () => {
         <div className="space-y-2">
           {clients?.map((client) => (
             <div key={client.id} className="flex items-center justify-between rounded-lg border p-3">
-              <p className="font-medium">{client.name}</p>
+              <div className="flex items-center gap-4">
+                {client.image_url ? (
+                  <img src={client.image_url} alt={client.name} className="h-10 w-20 object-contain" />
+                ) : (
+                  <div className="h-10 w-20 flex items-center justify-center bg-secondary rounded-md">
+                    <ImageOff className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                )}
+                <p className="font-medium">{client.name}</p>
+              </div>
               <div className="space-x-2">
                 <Button variant="ghost" size="icon" onClick={() => handleOpenForm(client)}><Edit className="h-4 w-4" /></Button>
                 <Button variant="ghost" size="icon" onClick={() => handleOpenAlert(client)} className="text-red-600 hover:text-red-700"><Trash className="h-4 w-4" /></Button>

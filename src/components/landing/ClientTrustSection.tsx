@@ -18,19 +18,29 @@ const ClientTrustSection = () => {
   });
 
   return (
-    <section className="py-12 bg-gray-50">
+    <section className="py-16 bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto text-center">
-        <p className="text-sm font-semibold text-gray-600 tracking-wider uppercase">
-          {t({ en: "Trusted by world-class brands", id: "Dipercaya oleh brand kelas dunia" })}
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center items-center gap-x-8 md:gap-x-12 gap-y-4">
+        <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 tracking-wider uppercase">
+          {t({ en: "Trusted by world-class companies", id: "Dipercaya oleh perusahaan kelas dunia" })}
+        </h3>
+        <div className="mt-8 flex flex-wrap justify-center items-center gap-x-12 md:gap-x-16 gap-y-6">
           {isLoading ? (
-            Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-8 w-28" />)
+            Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-10 w-32" />)
           ) : clients && clients.length > 0 ? (
             clients.map((client) => (
-              <span key={client.id} className="text-xl font-bold text-gray-400">
-                {client.name}
-              </span>
+              client.image_url ? (
+                <img
+                  key={client.id}
+                  src={client.image_url}
+                  alt={client.name}
+                  className="h-10 w-auto object-contain"
+                  style={{ filter: 'grayscale(100%)', opacity: 0.6 }}
+                />
+              ) : (
+                <span key={client.id} className="text-xl font-bold text-gray-400">
+                  {client.name}
+                </span>
+              )
             ))
           ) : (
             <span className="text-xl font-bold text-gray-400">Your Future Clients</span>
