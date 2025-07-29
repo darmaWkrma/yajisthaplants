@@ -44,7 +44,7 @@ const App = () => (
                   <Route index element={<Navigate to="/admin/dashboard" replace />} />
                   <Route path="dashboard" element={<AdminDashboard />} />
                   <Route path="services" element={<AdminServicesPage />} />
-                  <Route path="projects"={<AdminProjectsPage />} />
+                  <Route path="projects" element={<AdminProjectsPage />} />
                   <Route path="messages" element={<AdminMessagesPage />} />
                   <Route path="settings" element={<AdminSettingsPage />} />
                 </Route>
