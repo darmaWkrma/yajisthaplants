@@ -18,6 +18,34 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Helper function to fetch profile with retries
+const fetchProfileWithRetry = async (userId: string, retries = 3, delay = 500): Promise<Profile | null> => {
+  for (let i = 0; i < retries; i++) {
+    const { data: profileData, error: profileError } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', userId)
+      .single();
+
+    if (profileData) {
+      return profileData;
+    }
+
+    if (profileError && profileError.code !== 'PGRST116') { // PGRST116 = "The result contains 0 rows"
+      console.error("Error fetching profile:", profileError.message);
+      return null; // Don't retry on critical errors
+    }
+    
+    // Wait before retrying if profile is not found yet
+    if (i < retries - 1) {
+      await new Promise(res => setTimeout(res, delay));
+    }
+  }
+  console.error("Failed to fetch profile after multiple retries for user:", userId);
+  return null;
+};
+
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
@@ -38,17 +66,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(currentUser ?? null);
 
       if (currentUser) {
-        const { data: profileData, error: profileError } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', currentUser.id)
-          .single();
-        
-        if (profileError) {
-          console.error("Error fetching profile:", profileError.message);
-        } else {
-          setProfile(profileData);
-        }
+        const fetchedProfile = await fetchProfileWithRetry(currentUser.id);
+        setProfile(fetchedProfile);
       }
       setLoading(false);
     };
@@ -61,18 +80,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(currentUser ?? null);
 
       if (currentUser) {
-        const { data: profileData, error: profileError } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', currentUser.id)
-          .single();
-        
-        if (profileError) {
-          console.error("Error fetching profile on auth change:", profileError.message);
-          setProfile(null);
-        } else {
-          setProfile(profileData);
-        }
+        setLoading(true);
+        const fetchedProfile = await fetchProfileWithRetry(currentUser.id);
+        setProfile(fetchedProfile);
+        setLoading(false);
       } else {
         setProfile(null);
       }
