@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -59,6 +60,8 @@ const fetchCompanyProfile = async (): Promise<CompanyProfile> => {
 const AdminSettingsPage = () => {
   const { t } = useI18n();
   const queryClient = useQueryClient();
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const { data: profile, isLoading } = useQuery({
     queryKey: ["company_profile"],
@@ -90,14 +93,23 @@ const AdminSettingsPage = () => {
     },
   });
 
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setImageFile(file);
+      setImagePreview(URL.createObjectURL(file));
+    }
+  };
+
   useEffect(() => {
     if (profile && Object.keys(profile).length > 0) {
+      const imageUrl = profile['about_us_image']?.value_en || '';
       form.reset({
         about_us_title_id: profile['about_us_title']?.value_id || '',
         about_us_title_en: profile['about_us_title']?.value_en || '',
         about_us_content_id: profile['about_us_content']?.value_id || '',
         about_us_content_en: profile['about_us_content']?.value_en || '',
-        about_us_image: profile['about_us_image']?.value_en || '',
+        about_us_image: imageUrl,
         mission_title_id: profile['mission_title']?.value_id || '',
         mission_title_en: profile['mission_title']?.value_en || '',
         mission_content_id: profile['mission_content']?.value_id || '',
@@ -113,25 +125,42 @@ const AdminSettingsPage = () => {
         social_facebook: profile['social_facebook']?.value_en || '',
         social_tiktok: profile['social_tiktok']?.value_en || '',
       });
+      if (imageUrl) {
+        setImagePreview(imageUrl);
+      }
     }
   }, [profile, form]);
 
   const mutation = useMutation({
     mutationFn: async (values: SettingsFormValues) => {
+      let finalValues = { ...values };
+
+      if (imageFile) {
+        const filePath = `public/about/${Date.now()}-${imageFile.name}`;
+        const { error: uploadError } = await supabase.storage
+          .from('services') // Menggunakan bucket yang ada untuk konsistensi
+          .upload(filePath, imageFile, { upsert: true });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = supabase.storage.from('services').getPublicUrl(filePath);
+        finalValues.about_us_image = urlData.publicUrl;
+      }
+
       const rowsToUpsert = [
-        { key: 'about_us_title', value_id: values.about_us_title_id, value_en: values.about_us_title_en },
-        { key: 'about_us_content', value_id: values.about_us_content_id, value_en: values.about_us_content_en },
-        { key: 'about_us_image', value_id: values.about_us_image, value_en: values.about_us_image },
-        { key: 'mission_title', value_id: values.mission_title_id, value_en: values.mission_title_en },
-        { key: 'mission_content', value_id: values.mission_content_id, value_en: values.mission_content_en },
-        { key: 'vision_title', value_id: values.vision_title_id, value_en: values.vision_title_en },
-        { key: 'vision_content', value_id: values.vision_content_id, value_en: values.vision_content_en },
-        { key: 'contact_email', value_id: values.contact_email, value_en: values.contact_email },
-        { key: 'contact_phone', value_id: values.contact_phone, value_en: values.contact_phone },
-        { key: 'address', value_id: values.address, value_en: values.address },
-        { key: 'social_instagram', value_id: values.social_instagram, value_en: values.social_instagram },
-        { key: 'social_facebook', value_id: values.social_facebook, value_en: values.social_facebook },
-        { key: 'social_tiktok', value_id: values.social_tiktok, value_en: values.social_tiktok },
+        { key: 'about_us_title', value_id: finalValues.about_us_title_id, value_en: finalValues.about_us_title_en },
+        { key: 'about_us_content', value_id: finalValues.about_us_content_id, value_en: finalValues.about_us_content_en },
+        { key: 'about_us_image', value_id: finalValues.about_us_image, value_en: finalValues.about_us_image },
+        { key: 'mission_title', value_id: finalValues.mission_title_id, value_en: finalValues.mission_title_en },
+        { key: 'mission_content', value_id: finalValues.mission_content_id, value_en: finalValues.mission_content_en },
+        { key: 'vision_title', value_id: finalValues.vision_title_id, value_en: finalValues.vision_title_en },
+        { key: 'vision_content', value_id: finalValues.vision_content_id, value_en: finalValues.vision_content_en },
+        { key: 'contact_email', value_id: finalValues.contact_email, value_en: finalValues.contact_email },
+        { key: 'contact_phone', value_id: finalValues.contact_phone, value_en: finalValues.contact_phone },
+        { key: 'address', value_id: finalValues.address, value_en: finalValues.address },
+        { key: 'social_instagram', value_id: finalValues.social_instagram, value_en: finalValues.social_instagram },
+        { key: 'social_facebook', value_id: finalValues.social_facebook, value_en: finalValues.social_facebook },
+        { key: 'social_tiktok', value_id: finalValues.social_tiktok, value_en: finalValues.social_tiktok },
       ];
 
       const { error } = await supabase.from('company_profile').upsert(rowsToUpsert, {
@@ -144,6 +173,7 @@ const AdminSettingsPage = () => {
       showSuccess(t({ en: "Settings updated successfully!", id: "Pengaturan berhasil diperbarui!" }));
       queryClient.invalidateQueries({ queryKey: ["company_profile"] });
       queryClient.invalidateQueries({ queryKey: ["about_section_data"] });
+      setImageFile(null);
     },
     onError: (error) => {
       showError(t({ en: "An error occurred", id: "Terjadi kesalahan" }) + `: ${error.message}`);
@@ -236,12 +266,24 @@ const AdminSettingsPage = () => {
               <FormField
                 control={form.control}
                 name="about_us_image"
-                render={({ field }) => (
+                render={() => (
                   <FormItem>
-                    <FormLabel>Image URL</FormLabel>
+                    <FormLabel>Gambar Tentang Kami</FormLabel>
                     <FormControl>
-                      <Input placeholder="https://example.com/image.jpg" {...field} />
+                      <Input 
+                        type="file" 
+                        accept="image/*"
+                        onChange={handleFileChange}
+                      />
                     </FormControl>
+                    <FormDescription>
+                      {t({ en: "Choose a file to upload. This will replace the existing image URL.", id: "Pilih file untuk diunggah. Ini akan menggantikan URL gambar yang ada." })}
+                    </FormDescription>
+                    {imagePreview && (
+                      <div className="mt-2">
+                        <img src={imagePreview} alt="Preview" className="w-full h-auto rounded-md max-h-48 object-contain border p-2" />
+                      </div>
+                    )}
                     <FormMessage />
                   </FormItem>
                 )}
