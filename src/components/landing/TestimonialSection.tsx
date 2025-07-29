@@ -2,10 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Project } from "@/types/database";
 import { useI18n } from "@/contexts/i18n";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Skeleton } from "../ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Star } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 const fetchTestimonials = async (): Promise<Project[]> => {
   const { data, error } = await supabase
@@ -31,7 +32,7 @@ const TestimonialSection = () => {
   });
 
   return (
-    <section className="py-24 bg-secondary/20">
+    <section className="py-24 bg-background">
       <div className="container mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground">{t({ en: "What Our Clients Say", id: "Kata Klien Kami" })}</h2>
@@ -39,14 +40,14 @@ const TestimonialSection = () => {
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {isLoading ? (
             Array.from({ length: 2 }).map((_, index) => (
-              <div key={index} className="p-6 border rounded-lg border-border bg-background">
+              <Card key={index} className="p-6">
                 <div className="flex items-center mb-4">
                   <Skeleton className="h-12 w-12 rounded-full" />
                   <Skeleton className="h-6 w-24 ml-4" />
                 </div>
                 <Skeleton className="h-4 w-full mb-2" />
                 <Skeleton className="h-4 w-5/6" />
-              </div>
+              </Card>
             ))
           ) : isError ? (
             <div className="md:col-span-2">
@@ -60,17 +61,23 @@ const TestimonialSection = () => {
             </div>
           ) : testimonials && testimonials.length > 0 ? (
             testimonials.map((testimonial, index) => (
-              <div key={index} className="p-6 border rounded-lg border-border bg-background">
-                <div className="flex items-center mb-4">
-                  <Avatar>
-                    <AvatarFallback>{getInitials(testimonial.client_name)}</AvatarFallback>
-                  </Avatar>
-                  <p className="ml-4 font-semibold">{testimonial.client_name}</p>
-                </div>
-                <blockquote className="italic text-muted-foreground">
-                  "{language === 'id' ? testimonial.testimonial_id : testimonial.testimonial_en}"
-                </blockquote>
-              </div>
+              <Card key={index} className="p-6">
+                <CardContent className="p-0">
+                  <div className="flex text-yellow-400 mb-4">
+                    {[...Array(5)].map((_, i) => <Star key={i} fill="currentColor" />)}
+                  </div>
+                  <blockquote className="italic text-foreground mb-4">
+                    "{language === 'id' ? testimonial.testimonial_id : testimonial.testimonial_en}"
+                  </blockquote>
+                  <div className="flex items-center">
+                    <Avatar>
+                      <AvatarImage src={testimonial.image_url || ''} alt={testimonial.client_name || ''} />
+                      <AvatarFallback>{getInitials(testimonial.client_name)}</AvatarFallback>
+                    </Avatar>
+                    <p className="ml-4 font-semibold">{testimonial.client_name}</p>
+                  </div>
+                </CardContent>
+              </Card>
             ))
           ) : (
             <div className="md:col-span-2 text-center text-muted-foreground">

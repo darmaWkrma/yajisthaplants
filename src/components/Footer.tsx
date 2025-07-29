@@ -36,16 +36,16 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-secondary/20 border-t border-border">
+    <footer className="bg-secondary/40 border-t border-border">
       <div className="container py-12">
-        <div className="grid md:grid-cols-3 gap-8">
-          <div>
+        <div className="grid md:grid-cols-4 gap-8">
+          <div className="md:col-span-2">
             <Link to="/" className="flex items-center space-x-2 mb-4">
               <Leaf className="h-7 w-7 text-primary" />
               <span className="font-bold text-xl">Yajistha Plant</span>
             </Link>
-            <p className="text-muted-foreground">
-              {t({ en: "Bringing your green dreams to life.", id: "Mewujudkan impian hijau Anda."})}
+            <p className="text-muted-foreground max-w-md">
+              {t({ en: "Bringing your green dreams to life with passion, expertise, and sustainable practices.", id: "Mewujudkan impian hijau Anda dengan semangat, keahlian, dan praktik berkelanjutan."})}
             </p>
           </div>
           <div>
@@ -53,7 +53,7 @@ const Footer = () => {
             <ul className="space-y-2">
               {navLinks.map(link => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-muted-foreground hover:text-foreground">
+                  <Link to={link.to} className="text-muted-foreground hover:text-primary">
                     {t({ en: link.en, id: link.id })}
                   </Link>
                 </li>
@@ -71,7 +71,7 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="text-muted-foreground hover:text-foreground"
+                    className="text-muted-foreground hover:text-primary"
                   >
                     <social.icon className="h-6 w-6" />
                   </a>

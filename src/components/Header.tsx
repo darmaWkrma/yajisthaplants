@@ -56,8 +56,8 @@ const Header = () => {
           to={link.to}
           className={({ isActive }) =>
             `transition-colors hover:text-primary ${
-              isActive ? "text-primary font-semibold" : "text-muted-foreground"
-            } ${isMobile ? "text-lg" : "text-sm"}`
+              isActive ? "text-primary font-semibold" : "text-foreground/60"
+            } ${isMobile ? "text-lg" : "text-sm font-medium"}`
           }
         >
           {t({ en: link.en, id: link.id })}
@@ -68,8 +68,8 @@ const Header = () => {
           to="/admin/dashboard"
           className={({ isActive }) =>
             `transition-colors hover:text-primary ${
-              isActive ? "text-primary font-semibold" : "text-muted-foreground"
-            } ${isMobile ? "text-lg" : "text-sm"}`
+              isActive ? "text-primary font-semibold" : "text-foreground/60"
+            } ${isMobile ? "text-lg" : "text-sm font-medium"}`
           }
         >
           Admin
@@ -85,7 +85,7 @@ const Header = () => {
           <Leaf className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg">Yajistha Plant</span>
         </Link>
-        <nav className="hidden md:flex items-center space-x-6 font-medium">
+        <nav className="hidden md:flex items-center space-x-6">
           <NavItems />
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-2">
