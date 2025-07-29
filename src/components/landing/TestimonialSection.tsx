@@ -3,7 +3,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { Project } from "@/types/database";
 import { useI18n } from "@/contexts/i18n";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "../ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertTriangle } from "lucide-react";
@@ -32,24 +31,22 @@ const TestimonialSection = () => {
   });
 
   return (
-    <section className="py-24 bg-gray-50">
+    <section className="py-24 bg-secondary/20">
       <div className="container mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-dark-green">{t({ en: "What Our Clients Say", id: "Kata Klien Kami" })}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">{t({ en: "What Our Clients Say", id: "Kata Klien Kami" })}</h2>
         </div>
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {isLoading ? (
             Array.from({ length: 2 }).map((_, index) => (
-              <Card key={index} className="p-6">
-                <CardContent className="p-0">
-                  <div className="flex items-center mb-4">
-                    <Skeleton className="h-12 w-12 rounded-full" />
-                    <Skeleton className="h-6 w-24 ml-4" />
-                  </div>
-                  <Skeleton className="h-4 w-full mb-2" />
-                  <Skeleton className="h-4 w-5/6" />
-                </CardContent>
-              </Card>
+              <div key={index} className="p-6 border rounded-lg border-border bg-background">
+                <div className="flex items-center mb-4">
+                  <Skeleton className="h-12 w-12 rounded-full" />
+                  <Skeleton className="h-6 w-24 ml-4" />
+                </div>
+                <Skeleton className="h-4 w-full mb-2" />
+                <Skeleton className="h-4 w-5/6" />
+              </div>
             ))
           ) : isError ? (
             <div className="md:col-span-2">
@@ -63,19 +60,17 @@ const TestimonialSection = () => {
             </div>
           ) : testimonials && testimonials.length > 0 ? (
             testimonials.map((testimonial, index) => (
-              <Card key={index} className="p-6">
-                <CardContent className="p-0">
-                  <div className="flex items-center mb-4">
-                    <Avatar>
-                      <AvatarFallback>{getInitials(testimonial.client_name)}</AvatarFallback>
-                    </Avatar>
-                    <p className="ml-4 font-semibold">{testimonial.client_name}</p>
-                  </div>
-                  <blockquote className="italic text-gray-600">
-                    "{language === 'id' ? testimonial.testimonial_id : testimonial.testimonial_en}"
-                  </blockquote>
-                </CardContent>
-              </Card>
+              <div key={index} className="p-6 border rounded-lg border-border bg-background">
+                <div className="flex items-center mb-4">
+                  <Avatar>
+                    <AvatarFallback>{getInitials(testimonial.client_name)}</AvatarFallback>
+                  </Avatar>
+                  <p className="ml-4 font-semibold">{testimonial.client_name}</p>
+                </div>
+                <blockquote className="italic text-muted-foreground">
+                  "{language === 'id' ? testimonial.testimonial_id : testimonial.testimonial_en}"
+                </blockquote>
+              </div>
             ))
           ) : (
             <div className="md:col-span-2 text-center text-muted-foreground">

@@ -42,7 +42,7 @@ const AboutSection = () => {
   const imageUrl = getProfileValue('about_us_image', "https://images.unsplash.com/photo-1587334274328-64186a80a93d?q=80&w=1974&auto=format&fit=crop");
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-white dark:bg-gray-950">
+    <section id="about" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="w-full">
@@ -56,7 +56,7 @@ const AboutSection = () => {
               />
             )}
           </div>
-          <div className="prose lg:prose-lg dark:prose-invert max-w-none">
+          <div className="max-w-none">
             {isLoading ? (
               <>
                 <Skeleton className="h-10 w-3/4 mb-4" />
@@ -66,11 +66,11 @@ const AboutSection = () => {
               </>
             ) : (
               <>
-                <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">
+                <h2 className="text-3xl font-bold text-foreground mb-4">
                   {title}
                 </h2>
-                <p>{description}</p>
-                <Button asChild className="mt-6 no-underline">
+                <p className="text-muted-foreground text-lg">{description}</p>
+                <Button asChild className="mt-6">
                   <Link to="/projects">
                     {t({ en: "View Our Work", id: "Lihat Karya Kami" })}
                     <ArrowRight className="ml-2 h-4 w-4" />

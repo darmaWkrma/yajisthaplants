@@ -18,9 +18,9 @@ const ClientTrustSection = () => {
   });
 
   return (
-    <section className="py-16 bg-gray-50 dark:bg-gray-900">
+    <section className="py-16 bg-secondary/20">
       <div className="container mx-auto text-center">
-        <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 tracking-wider uppercase">
+        <h3 className="text-lg font-semibold text-muted-foreground tracking-wider uppercase">
           {t({ en: "Our Clients", id: "Klien Kami" })}
         </h3>
         <div className="mt-8 flex flex-wrap justify-center items-center gap-x-12 md:gap-x-16 gap-y-6">
@@ -34,10 +34,10 @@ const ClientTrustSection = () => {
                   src={client.image_url}
                   alt={client.name}
                   className="h-10 w-auto object-contain transition-transform duration-300 hover:scale-110"
-                  style={{ filter: 'grayscale(100%)', opacity: 0.7, mixBlendMode: 'multiply' }}
+                  style={{ filter: 'invert(100%) grayscale(100%)', opacity: 0.7 }}
                 />
               ) : (
-                <span key={client.id} className="text-xl font-bold text-gray-400">
+                <span key={client.id} className="text-xl font-bold text-muted-foreground">
                   {client.name}
                 </span>
               )

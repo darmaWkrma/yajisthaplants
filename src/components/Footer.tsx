@@ -36,15 +36,15 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-brand-dark-green text-white">
+    <footer className="bg-secondary/20 border-t border-border">
       <div className="container py-12">
         <div className="grid md:grid-cols-3 gap-8">
           <div>
             <Link to="/" className="flex items-center space-x-2 mb-4">
-              <Leaf className="h-7 w-7 text-brand-yellow" />
+              <Leaf className="h-7 w-7 text-primary" />
               <span className="font-bold text-xl">Yajistha Plant</span>
             </Link>
-            <p className="text-gray-400">
+            <p className="text-muted-foreground">
               {t({ en: "Bringing your green dreams to life.", id: "Mewujudkan impian hijau Anda."})}
             </p>
           </div>
@@ -53,7 +53,7 @@ const Footer = () => {
             <ul className="space-y-2">
               {navLinks.map(link => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-gray-400 hover:text-white">
+                  <Link to={link.to} className="text-muted-foreground hover:text-foreground">
                     {t({ en: link.en, id: link.id })}
                   </Link>
                 </li>
@@ -71,7 +71,7 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="text-gray-400 hover:text-white"
+                    className="text-muted-foreground hover:text-foreground"
                   >
                     <social.icon className="h-6 w-6" />
                   </a>
@@ -80,7 +80,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <div className="mt-8 border-t border-gray-700 pt-6 text-center text-gray-500">
+        <div className="mt-8 border-t border-border pt-6 text-center text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Yajistha Plant. {t({ en: "All rights reserved.", id: "Hak cipta dilindungi." })}</p>
           <MadeWithDyad />
         </div>

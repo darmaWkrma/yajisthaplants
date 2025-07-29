@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/contexts/i18n";
 import { CompanyProfile } from "@/types/database";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Eye, Target } from "lucide-react";
 
@@ -40,56 +39,34 @@ const VisionMissionSection = () => {
   const missionContent = getProfileValue('mission_content_en');
 
   return (
-    <section className="py-24 bg-gray-50 dark:bg-gray-900">
+    <section className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-8">
           {isLoading ? (
             <>
-              <Card>
-                <CardHeader className="flex flex-row items-center gap-4">
-                  <Skeleton className="h-12 w-12 rounded-lg" />
-                  <Skeleton className="h-8 w-32" />
-                </CardHeader>
-                <CardContent>
-                  <Skeleton className="h-4 w-full mb-2" />
-                  <Skeleton className="h-4 w-5/6" />
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center gap-4">
-                  <Skeleton className="h-12 w-12 rounded-lg" />
-                  <Skeleton className="h-8 w-32" />
-                </CardHeader>
-                <CardContent>
-                  <Skeleton className="h-4 w-full mb-2" />
-                  <Skeleton className="h-4 w-5/6" />
-                </CardContent>
-              </Card>
+              <div className="p-6 border rounded-lg border-border"><Skeleton className="h-32 w-full" /></div>
+              <div className="p-6 border rounded-lg border-border"><Skeleton className="h-32 w-full" /></div>
             </>
           ) : (
             <>
-              <Card className="p-2">
-                <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+              <div className="p-6 border rounded-lg border-border bg-secondary/20">
+                <div className="flex items-center gap-4 mb-4">
                   <div className="bg-primary/10 p-3 rounded-lg">
                     <Eye className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle>{language === 'id' ? getProfileValue('vision_title_id') : visionTitle}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{language === 'id' ? getProfileValue('vision_content_id') : visionContent}</p>
-                </CardContent>
-              </Card>
-              <Card className="p-2">
-                <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+                  <h3 className="text-xl font-semibold">{language === 'id' ? getProfileValue('vision_title_id') : visionTitle}</h3>
+                </div>
+                <p className="text-muted-foreground">{language === 'id' ? getProfileValue('vision_content_id') : visionContent}</p>
+              </div>
+              <div className="p-6 border rounded-lg border-border bg-secondary/20">
+                <div className="flex items-center gap-4 mb-4">
                   <div className="bg-primary/10 p-3 rounded-lg">
                     <Target className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle>{language === 'id' ? getProfileValue('mission_title_id') : missionTitle}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{language === 'id' ? getProfileValue('mission_content_id') : missionContent}</p>
-                </CardContent>
-              </Card>
+                  <h3 className="text-xl font-semibold">{language === 'id' ? getProfileValue('mission_title_id') : missionTitle}</h3>
+                </div>
+                <p className="text-muted-foreground">{language === 'id' ? getProfileValue('mission_content_id') : missionContent}</p>
+              </div>
             </>
           )}
         </div>

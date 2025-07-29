@@ -56,7 +56,7 @@ const Header = () => {
           to={link.to}
           className={({ isActive }) =>
             `transition-colors hover:text-primary ${
-              isActive ? "text-primary font-semibold" : "text-foreground/70"
+              isActive ? "text-primary font-semibold" : "text-muted-foreground"
             } ${isMobile ? "text-lg" : "text-sm"}`
           }
         >
@@ -68,7 +68,7 @@ const Header = () => {
           to="/admin/dashboard"
           className={({ isActive }) =>
             `transition-colors hover:text-primary ${
-              isActive ? "text-primary font-semibold" : "text-foreground/70"
+              isActive ? "text-primary font-semibold" : "text-muted-foreground"
             } ${isMobile ? "text-lg" : "text-sm"}`
           }
         >
@@ -79,7 +79,7 @@ const Header = () => {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <Link to="/" className="mr-6 flex items-center space-x-2">
           <Leaf className="h-6 w-6 text-primary" />
