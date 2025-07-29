@@ -5,6 +5,9 @@ import { columns } from "@/components/admin/services/Columns";
 import { DataTable } from "@/components/admin/services/DataTable";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useI18n } from "@/contexts/i18n";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { AlertTriangle } from "lucide-react";
 
 const fetchServices = async (): Promise<Service[]> => {
   const { data, error } = await supabase.from("services").select("*").order("id");
@@ -14,9 +17,10 @@ const fetchServices = async (): Promise<Service[]> => {
 
 const AdminServicesPage = () => {
   const { t } = useI18n();
-  const { data: services, isLoading } = useQuery({
+  const { data: services, isLoading, isError, refetch } = useQuery({
     queryKey: ["services"],
     queryFn: fetchServices,
+    retry: false, // Menonaktifkan percobaan ulang otomatis agar kita bisa mengontrolnya
   });
 
   if (isLoading) {
@@ -27,6 +31,23 @@ const AdminServicesPage = () => {
           <Skeleton className="h-10 w-48 self-end" />
           <Skeleton className="h-48 w-full" />
         </div>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="container mx-auto text-center py-10">
+        <Alert variant="destructive" className="max-w-md mx-auto">
+          <AlertTriangle className="h-4 w-4" />
+          <AlertTitle>{t({ en: "Error", id: "Kesalahan" })}</AlertTitle>
+          <AlertDescription>
+            {t({ en: "Failed to load services data.", id: "Gagal memuat data layanan." })}
+          </AlertDescription>
+        </Alert>
+        <Button onClick={() => refetch()} className="mt-4">
+          {t({ en: "Try Again", id: "Coba Lagi" })}
+        </Button>
       </div>
     );
   }

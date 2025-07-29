@@ -4,6 +4,9 @@ import { useI18n } from "@/contexts/i18n";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Service } from "@/types/database";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { AlertTriangle } from "lucide-react";
 
 const fetchServices = async (): Promise<Service[]> => {
   const { data, error } = await supabase.from("services").select("*").order('id');
@@ -13,9 +16,10 @@ const fetchServices = async (): Promise<Service[]> => {
 
 const ServicesPage = () => {
   const { t, language } = useI18n();
-  const { data: services, isLoading } = useQuery({
+  const { data: services, isLoading, isError, refetch } = useQuery({
     queryKey: ["services"],
     queryFn: fetchServices,
+    retry: false,
   });
 
   const formatPrice = (price: number | null) => {
@@ -51,6 +55,19 @@ const ServicesPage = () => {
               </CardFooter>
             </Card>
           ))}
+        </div>
+      ) : isError ? (
+        <div className="text-center py-10">
+          <Alert variant="destructive" className="max-w-md mx-auto">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>{t({ en: "Error", id: "Kesalahan" })}</AlertTitle>
+            <AlertDescription>
+              {t({ en: "Failed to load services data.", id: "Gagal memuat data layanan." })}
+            </AlertDescription>
+          </Alert>
+          <Button onClick={() => refetch()} className="mt-4">
+            {t({ en: "Try Again", id: "Coba Lagi" })}
+          </Button>
         </div>
       ) : services && services.length > 0 ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

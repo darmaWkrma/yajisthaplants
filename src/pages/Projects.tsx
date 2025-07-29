@@ -4,6 +4,9 @@ import { useI18n } from "@/contexts/i18n";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Project } from "@/types/database";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { AlertTriangle } from "lucide-react";
 
 const fetchProjects = async (): Promise<Project[]> => {
   const { data, error } = await supabase.from("projects").select("*").order('id', { ascending: false });
@@ -13,9 +16,10 @@ const fetchProjects = async (): Promise<Project[]> => {
 
 const ProjectsPage = () => {
   const { t, language } = useI18n();
-  const { data: projects, isLoading } = useQuery({
+  const { data: projects, isLoading, isError, refetch } = useQuery({
     queryKey: ["projects"],
     queryFn: fetchProjects,
+    retry: false,
   });
 
   return (
@@ -44,6 +48,19 @@ const ProjectsPage = () => {
               </CardContent>
             </Card>
           ))}
+        </div>
+      ) : isError ? (
+        <div className="text-center py-10">
+          <Alert variant="destructive" className="max-w-md mx-auto">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>{t({ en: "Error", id: "Kesalahan" })}</AlertTitle>
+            <AlertDescription>
+              {t({ en: "Failed to load projects data.", id: "Gagal memuat data proyek." })}
+            </AlertDescription>
+          </Alert>
+          <Button onClick={() => refetch()} className="mt-4">
+            {t({ en: "Try Again", id: "Coba Lagi" })}
+          </Button>
         </div>
       ) : projects && projects.length > 0 ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
