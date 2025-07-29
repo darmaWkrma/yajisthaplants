@@ -3,6 +3,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { CompanyProfile } from "@/types/database";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 const fetchAboutData = async (): Promise<CompanyProfile> => {
   const { data, error } = await supabase
@@ -19,7 +22,7 @@ const fetchAboutData = async (): Promise<CompanyProfile> => {
 };
 
 const AboutSection = () => {
-  const { language } = useI18n();
+  const { language, t } = useI18n();
   const { data: profile, isLoading } = useQuery({
     queryKey: ["about_section_data"],
     queryFn: fetchAboutData,
@@ -67,6 +70,12 @@ const AboutSection = () => {
                   {title}
                 </h2>
                 <p>{description}</p>
+                <Button asChild className="mt-6 no-underline">
+                  <Link to="/projects">
+                    {t({ en: "View Our Work", id: "Lihat Karya Kami" })}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
               </>
             )}
           </div>
