@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { useI18n } from "@/contexts/i18n";
 
 const fetchCompanyProfile = async (): Promise<CompanyProfile> => {
-  const { data, error } = await supabase.from("company_profile").select("key, value_en");
+  const { data, error } = await supabase.from("company_profile").select("key, value_en, value_id");
   if (error) throw new Error(error.message);
   return data.reduce((acc, item) => {
     acc[item.key] = item;

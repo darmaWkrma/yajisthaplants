@@ -9,7 +9,7 @@ import { Skeleton } from "../ui/skeleton";
 const fetchTestimonials = async (): Promise<Project[]> => {
   const { data, error } = await supabase
     .from("projects")
-    .select("client_name, testimonial_id, testimonial_en")
+    .select("*")
     .not("testimonial_en", "is", null)
     .not("testimonial_id", "is", null)
     .limit(2);

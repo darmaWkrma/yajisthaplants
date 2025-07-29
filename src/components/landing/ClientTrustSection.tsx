@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useI18n } from "@/contexts/i18n";
 
 const fetchTrustedClients = async (): Promise<TrustedClient[]> => {
-  const { data, error } = await supabase.from("trusted_clients").select("id, name").order("name");
+  const { data, error } = await supabase.from("trusted_clients").select("*").order("name");
   if (error) throw new Error(error.message);
   return data || [];
 };

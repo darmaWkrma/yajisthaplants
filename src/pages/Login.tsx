@@ -1,4 +1,5 @@
-import { Auth, Appearance } from '@supabase/auth-ui-react';
+import { Auth } from '@supabase/auth-ui-react';
+import { type Appearance } from '@supabase/auth-ui-shared';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthProvider';
 import { Navigate, Link } from 'react-router-dom';
