@@ -18,6 +18,7 @@ import AdminDashboard from "./pages/admin/Dashboard";
 import AdminServicesPage from "./pages/admin/Services";
 import AdminProjectsPage from "./pages/admin/Projects";
 import AdminSettingsPage from "./pages/admin/Settings";
+import AdminMessagesPage from "./pages/admin/Messages";
 
 const queryClient = new QueryClient();
 
@@ -43,7 +44,8 @@ const App = () => (
                   <Route index element={<Navigate to="/admin/dashboard" replace />} />
                   <Route path="dashboard" element={<AdminDashboard />} />
                   <Route path="services" element={<AdminServicesPage />} />
-                  <Route path="projects" element={<AdminProjectsPage />} />
+                  <Route path="projects"={<AdminProjectsPage />} />
+                  <Route path="messages" element={<AdminMessagesPage />} />
                   <Route path="settings" element={<AdminSettingsPage />} />
                 </Route>
               </Route>

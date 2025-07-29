@@ -1,21 +1,41 @@
 import { NavLink } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
-import { LayoutDashboard, Briefcase, FolderKanban, Settings, LogOut, Leaf } from 'lucide-react';
+import { LayoutDashboard, Briefcase, FolderKanban, Settings, LogOut, Leaf, Mail } from 'lucide-react';
 import { useI18n } from '@/contexts/i18n';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { showError } from '@/utils/toast';
+import { Badge } from '@/components/ui/badge';
+
+const fetchUnreadCount = async () => {
+  const { count, error } = await supabase
+    .from('contact_submissions')
+    .select('*', { count: 'exact', head: true })
+    .eq('is_read', false);
+  
+  if (error) {
+    console.error("Error fetching unread count:", error);
+    return 0;
+  }
+  return count ?? 0;
+};
 
 const adminNavLinks = [
   { to: '/admin/dashboard', icon: LayoutDashboard, label: { en: 'Dashboard', id: 'Dasbor' } },
   { to: '/admin/services', icon: Briefcase, label: { en: 'Services', id: 'Layanan' } },
   { to: '/admin/projects', icon: FolderKanban, label: { en: 'Projects', id: 'Proyek' } },
+  { to: '/admin/messages', icon: Mail, label: { en: 'Messages', id: 'Pesan' }, badge: 'unreadMessagesCount' },
   { to: '/admin/settings', icon: Settings, label: { en: 'Settings', id: 'Pengaturan' } },
 ];
 
 const AdminSidebar = () => {
   const { t } = useI18n();
   const queryClient = useQueryClient();
+
+  const { data: unreadCount } = useQuery({
+    queryKey: ['unreadMessagesCount'],
+    queryFn: fetchUnreadCount,
+  });
 
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
@@ -41,13 +61,18 @@ const AdminSidebar = () => {
             key={link.to}
             to={link.to}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary ${
+              `flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary ${
                 isActive && 'bg-muted text-primary'
               }`
             }
           >
-            <link.icon className="h-4 w-4" />
-            {t(link.label)}
+            <div className="flex items-center gap-3">
+              <link.icon className="h-4 w-4" />
+              {t(link.label)}
+            </div>
+            {link.badge === 'unreadMessagesCount' && unreadCount > 0 && (
+              <Badge className="h-5">{unreadCount}</Badge>
+            )}
           </NavLink>
         ))}
       </nav>

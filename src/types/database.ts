@@ -46,3 +46,12 @@ export type TrustedClient = {
   name: string;
   image_url: string | null;
 };
+
+export type ContactSubmission = {
+  id: number;
+  created_at: string;
+  name: string;
+  email: string;
+  message: string;
+  is_read: boolean;
+};
