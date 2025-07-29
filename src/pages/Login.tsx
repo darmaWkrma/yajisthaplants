@@ -1,7 +1,7 @@
 import { Auth, Appearance } from '@supabase/auth-ui-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthProvider';
-import { Navigate } from 'react-router-dom';
+import { Navigate, Link } from 'react-router-dom';
 import { Leaf } from 'lucide-react';
 
 const LoginPage = () => {
@@ -24,44 +24,54 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-screen bg-gray-50 px-4">
-      <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg">
-        <div className="text-center">
-          <Leaf className="mx-auto h-12 w-12 text-primary" />
-          <h2 className="mt-4 text-3xl font-bold text-gray-900">
-            Login to Yajistha Plant
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Enter your credentials to access your account
-          </p>
+    <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2">
+      <div className="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-[350px] gap-6">
+          <div className="grid gap-2 text-center">
+             <Link to="/" className="flex items-center justify-center space-x-2 mb-4">
+                <Leaf className="h-8 w-8 text-primary" />
+                <span className="font-bold text-2xl">Yajistha Plant</span>
+            </Link>
+            <h1 className="text-3xl font-bold">Login</h1>
+            <p className="text-balance text-muted-foreground">
+              Enter your email below to login to your account
+            </p>
+          </div>
+          <Auth
+            supabaseClient={supabase}
+            appearance={customAppearance}
+            providers={[]}
+            localization={{
+              variables: {
+                sign_in: {
+                  email_label: 'Email address',
+                  password_label: 'Password',
+                  button_label: 'Sign in',
+                  social_provider_text: 'Sign in with {{provider}}',
+                  link_text: 'Already have an account? Sign in',
+                },
+                sign_up: {
+                  email_label: 'Email address',
+                  password_label: 'Password',
+                  button_label: 'Sign up',
+                  social_provider_text: 'Sign up with {{provider}}',
+                  link_text: "Don't have an account? Sign up",
+                },
+                forgotten_password: {
+                  link_text: 'Forgot your password?',
+                  email_label: 'Email address',
+                  button_label: 'Send reset instructions',
+                }
+              },
+            }}
+          />
         </div>
-        <Auth
-          supabaseClient={supabase}
-          appearance={customAppearance}
-          providers={[]}
-          localization={{
-            variables: {
-              sign_in: {
-                email_label: 'Email address',
-                password_label: 'Password',
-                button_label: 'Sign in',
-                social_provider_text: 'Sign in with {{provider}}',
-                link_text: 'Already have an account? Sign in',
-              },
-              sign_up: {
-                email_label: 'Email address',
-                password_label: 'Password',
-                button_label: 'Sign up',
-                social_provider_text: 'Sign up with {{provider}}',
-                link_text: "Don't have an account? Sign up",
-              },
-              forgotten_password: {
-                link_text: 'Forgot your password?',
-                email_label: 'Email address',
-                button_label: 'Send reset instructions',
-              }
-            },
-          }}
+      </div>
+      <div className="hidden bg-muted lg:block">
+        <img
+          src="https://images.unsplash.com/photo-1491147334573-44cbb4602074?q=80&w=1974&auto=format&fit=crop"
+          alt="A lush green plant"
+          className="h-screen w-full object-cover"
         />
       </div>
     </div>
