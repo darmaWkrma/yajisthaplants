@@ -26,16 +26,16 @@ const HeroSection = () => {
   });
 
   if (isLoading) {
-    return <Skeleton className="w-full h-[600px]" />;
+    return <Skeleton className="w-full h-[500px] md:h-[600px]" />;
   }
 
   if (!slides || slides.length === 0) {
     return (
-      <section className="relative bg-cover bg-center text-white py-48" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1542992234-636b46b33051?q=80&w=2070&auto=format&fit=crop')" }}>
+      <section className="relative bg-cover bg-center text-white py-32 md:py-48" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1542992234-636b46b33051?q=80&w=2070&auto=format&fit=crop')" }}>
         <div className="absolute inset-0 bg-black/50"></div>
-        <div className="relative container mx-auto text-center z-10">
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight">Landscape & Gardening</h1>
-          <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-gray-200">We design, build, and maintain beautiful, sustainable outdoor spaces.</p>
+        <div className="relative container mx-auto text-center z-10 px-4">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight">Landscape & Gardening</h1>
+          <p className="mt-4 text-base sm:text-lg md:text-xl max-w-3xl mx-auto text-gray-200">We design, build, and maintain beautiful, sustainable outdoor spaces.</p>
         </div>
       </section>
     );
@@ -51,15 +51,15 @@ const HeroSection = () => {
         {slides.map((slide) => (
           <CarouselItem key={slide.id}>
             <section
-              className="relative bg-cover bg-center text-white py-48"
+              className="relative bg-cover bg-center text-white py-32 md:py-48"
               style={{ backgroundImage: `url(${slide.image_url || 'https://images.unsplash.com/photo-1542992234-636b46b33051?q=80&w=2070&auto=format&fit=crop'})` }}
             >
               <div className="absolute inset-0 bg-black/50"></div>
-              <div className="relative container mx-auto text-center z-10">
-                <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
+              <div className="relative container mx-auto text-center z-10 px-4">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight">
                   {language === 'id' ? slide.title_id : slide.title_en}
                 </h1>
-                <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-gray-200">
+                <p className="mt-4 text-base sm:text-lg md:text-xl max-w-3xl mx-auto text-gray-200">
                   {language === 'id' ? slide.subtitle_id : slide.subtitle_en}
                 </p>
                 <div className="mt-8">
