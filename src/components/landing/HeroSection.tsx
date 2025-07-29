@@ -76,8 +76,8 @@ const HeroSection = () => {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="absolute left-4 text-white" />
-      <CarouselNext className="absolute right-4 text-white" />
+      <CarouselPrevious className="absolute left-4 text-white hidden sm:inline-flex" />
+      <CarouselNext className="absolute right-4 text-white hidden sm:inline-flex" />
     </Carousel>
   );
 };
