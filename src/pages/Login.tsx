@@ -1,5 +1,4 @@
 import { Auth } from '@supabase/auth-ui-react';
-import { type Appearance } from '@supabase/auth-ui-shared';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthProvider';
 import { Navigate, Link } from 'react-router-dom';
@@ -20,7 +19,7 @@ const LoginPage = () => {
     return <Navigate to={profile?.role === 'admin' ? '/admin/dashboard' : '/'} replace />;
   }
 
-  const customAppearance: Appearance = {
+  const customAppearance = {
     className: {
       container: "space-y-4",
       button: "flex w-full justify-center items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold shadow-sm transition-colors bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:pointer-events-none",
