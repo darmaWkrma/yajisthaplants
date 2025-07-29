@@ -14,6 +14,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useQueryClient } from "@tanstack/react-query";
+import { showError } from "@/utils/toast";
 
 const navLinks = [
   { to: "/", en: "Home", id: "Beranda" },
@@ -26,14 +28,21 @@ const Header = () => {
   const { language, setLanguage, t } = useI18n();
   const { user, profile } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const toggleLanguage = () => {
     setLanguage(language === 'en' ? 'id' : 'en');
   };
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate('/login');
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      showError(t({ en: "Logout failed", id: "Gagal keluar" }));
+      console.error("Error logging out:", error);
+    } else {
+      queryClient.clear();
+      navigate('/login');
+    }
   };
 
   const getInitials = (name: string | null | undefined) => {

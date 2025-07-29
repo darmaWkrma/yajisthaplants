@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { LayoutDashboard, Briefcase, FolderKanban, Settings, LogOut, Leaf } from 'lucide-react';
 import { useI18n } from '@/contexts/i18n';
+import { useQueryClient } from '@tanstack/react-query';
+import { showError } from '@/utils/toast';
 
 const adminNavLinks = [
   { to: '/admin/dashboard', icon: LayoutDashboard, label: { en: 'Dashboard', id: 'Dasbor' } },
@@ -14,10 +16,17 @@ const adminNavLinks = [
 const AdminSidebar = () => {
   const navigate = useNavigate();
   const { t } = useI18n();
+  const queryClient = useQueryClient();
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate('/login');
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      showError(t({ en: 'Logout failed', id: 'Gagal keluar' }));
+      console.error('Error logging out:', error);
+    } else {
+      queryClient.clear();
+      navigate('/login');
+    }
   };
 
   return (
