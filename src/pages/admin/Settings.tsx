@@ -194,7 +194,7 @@ const AdminSettingsPage = () => {
               <FormField control={form.control} name="mission_content_id" render={({ field }) => (<FormItem><FormLabel>Konten Misi (ID)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="mission_content_en" render={({ field }) => (<FormItem><FormLabel>Mission Content (EN)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
               <hr className="my-4"/>
-              <FormField control={form.control} name="vision_title_id" render={({ field }) => (<FormItem><FormLabel>Judul Visi (ID)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField control={form.control} name="vision_title_id" render={({ field }) => (<FormItem><FormLabel>Judul Visi (ID)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormMessage>)} />
               <FormField control={form.control} name="vision_title_en" render={({ field }) => (<FormItem><FormLabel>Vision Title (EN)</Label><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="vision_content_id" render={({ field }) => (<FormItem><FormLabel>Konten Visi (ID)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="vision_content_en" render={({ field }) => (<FormItem><FormLabel>Vision Content (EN)</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>)} />
