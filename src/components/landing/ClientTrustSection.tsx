@@ -21,7 +21,7 @@ const ClientTrustSection = () => {
     <section className="py-16 bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto text-center">
         <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 tracking-wider uppercase">
-          {t({ en: "Trusted by world-class companies", id: "Dipercaya oleh perusahaan kelas dunia" })}
+          {t({ en: "Our Clients", id: "Klien Kami" })}
         </h3>
         <div className="mt-8 flex flex-wrap justify-center items-center gap-x-12 md:gap-x-16 gap-y-6">
           {isLoading ? (
