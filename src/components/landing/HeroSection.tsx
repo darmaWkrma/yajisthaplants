@@ -68,7 +68,7 @@ const HeroSection = () => {
                     size="lg"
                     className="bg-brand-yellow text-brand-dark-green font-bold hover:bg-brand-yellow/90 transition-transform hover:scale-105"
                   >
-                    <Link to="/contact">Book an Appointment</Link>
+                    <Link to="/contact">{t({ en: "Contact Us Now", id: "Hubungi Kami Sekarang" })}</Link>
                   </Button>
                 </div>
               </div>
