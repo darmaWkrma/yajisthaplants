@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
-import { LayoutDashboard, Briefcase, FolderKanban, Settings, LogOut, Leaf, Mail } from 'lucide-react';
+import { LayoutDashboard, Briefcase, FolderKanban, Settings, LogOut, Leaf, Mail, Sprout } from 'lucide-react';
 import { useI18n } from '@/contexts/i18n';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { showError } from '@/utils/toast';
@@ -24,6 +24,7 @@ const adminNavLinks = [
   { to: '/admin/dashboard', icon: LayoutDashboard, label: { en: 'Dashboard', id: 'Dasbor' } },
   { to: '/admin/services', icon: Briefcase, label: { en: 'Services', id: 'Layanan' } },
   { to: '/admin/projects', icon: FolderKanban, label: { en: 'Projects', id: 'Proyek' } },
+  { to: '/admin/collection', icon: Sprout, label: { en: 'Collection', id: 'Koleksi' } },
   { to: '/admin/messages', icon: Mail, label: { en: 'Messages', id: 'Pesan' }, badge: 'unreadMessagesCount' },
   { to: '/admin/settings', icon: Settings, label: { en: 'Settings', id: 'Pengaturan' } },
 ];

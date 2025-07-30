@@ -4,6 +4,7 @@ import AboutSection from "@/components/landing/AboutSection";
 import ServicesHighlightSection from "@/components/landing/ServicesHighlightSection";
 import TestimonialSection from "@/components/landing/TestimonialSection";
 import VisionMissionSection from "@/components/landing/VisionMissionSection";
+import CollectionHighlightSection from "@/components/landing/CollectionHighlightSection";
 
 const Index = () => {
   return (
@@ -13,6 +14,7 @@ const Index = () => {
       <AboutSection />
       <VisionMissionSection />
       <ServicesHighlightSection />
+      <CollectionHighlightSection />
       <TestimonialSection />
     </>
   );

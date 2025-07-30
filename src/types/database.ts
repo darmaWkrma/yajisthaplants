@@ -55,3 +55,15 @@ export type ContactSubmission = {
   message: string;
   is_read: boolean;
 };
+
+export type PlantCollection = {
+  id: number;
+  created_at: string;
+  name_id: string;
+  name_en: string;
+  description_id: string | null;
+  description_en: string | null;
+  family: string | null;
+  origin: string | null;
+  image_url: string | null;
+};

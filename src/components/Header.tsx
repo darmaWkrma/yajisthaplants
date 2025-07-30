@@ -21,6 +21,7 @@ const navLinks = [
   { to: "/", en: "Home", id: "Beranda" },
   { to: "/services", en: "Services", id: "Layanan" },
   { to: "/projects", en: "Projects", id: "Proyek" },
+  { to: "/collection", en: "Collection", id: "Koleksi" },
   { to: "/contact", en: "Contact", id: "Kontak" },
 ];
 
